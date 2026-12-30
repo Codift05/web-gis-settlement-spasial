@@ -1,0 +1,435 @@
+@import "tailwindcss";
+
+/* Airy modern sky-blue + soft lime design system (borderless soft elevation, zero dark outlines) */
+:root {
+  --p-bg: #fafaf9;
+  --p-card: #ffffff;
+  --p-surface: #f3f4f6;
+  --p-surface-hover: #e5e7eb;
+  --p-ink: #0f172a;
+  --p-ink-soft: #334155;
+  --p-muted: #64748b;
+  --p-line: #e5e7eb;
+  --p-line-soft: #f1f5f9;
+
+  --p-lime: #0f172a;
+  --p-lime-hover: #1e293b;
+  --p-lime-ink: #ffffff;
+
+  --p-accent: #0f172a;
+  --p-accent-hover: #1e293b;
+  --p-accent-soft: #f1f5f9;
+  --p-accent-ink: #ffffff;
+
+  --font-text: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-text);
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 16px;
+
+  --shadow-card: 0 2px 14px rgba(15, 23, 42, 0.045);
+  --shadow-float: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-chip: 0 1px 4px rgba(15, 23, 42, 0.08);
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --m-in: 160ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+
+  /* Cartographic semantic palette (reserved strictly for zoning data & legend) */
+  --z1-solid: #1e8e62;
+  --z1-bg: #ebf7f1;
+  --z1-ink: #11573b;
+
+  --z2-solid: #d99a12;
+  --z2-bg: #fef7e2;
+  --z2-ink: #7a5200;
+
+  --z3-solid: #d1433a;
+  --z3-bg: #fdefee;
+  --z3-ink: #84231d;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--p-bg);
+    color: var(--p-ink);
+  }
+
+  #app {
+    height: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-text);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--p-ink);
+  }
+
+  button,
+  input,
+  select,
+  a {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-family: var(--font-text);
+  font-weight: 500;
+}
+
+.sky-canvas {
+  background-color: #fafaf9;
+}
+
+/* Flat editorial sheet separated by subtle hairline (zero heavy shadow stack) */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Crisp architectural buttons (unified 8px radius, zero pill soup, single ink primary) */
+.btn-t {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color 140ms var(--ease),
+    border-color 140ms var(--ease),
+    color 140ms var(--ease),
+    transform 100ms var(--ease);
+  cursor: pointer;
+}
+
+.btn-t--primary {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.btn-t--secondary {
+  background-color: #ffffff;
+  border-color: #d1d5db;
+  color: #0f172a;
+}
+
+.btn-t--compact {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-t--primary:not(:disabled):hover {
+    background-color: #1e293b;
+    border-color: #1e293b;
+  }
+  .btn-t--secondary:not(:disabled):hover {
+    background-color: #f8fafc;
+    border-color: #9ca3af;
+  }
+}
+
+.btn-t:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.btn-t:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Minimal underline navigation tabs (Linear/Vercel style, zero pill bubble) */
+.nav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  min-height: 40px;
+  padding: 0 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: color 150ms var(--ease);
+}
+
+.nav-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--p-ink);
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 180ms var(--ease),
+    opacity 150ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-tab:hover {
+    color: var(--p-ink);
+  }
+}
+
+.nav-tab:active {
+  transform: scale(0.97);
+}
+
+.nav-tab[aria-current="page"] {
+  color: var(--p-ink);
+  font-weight: 600;
+}
+
+.nav-tab[aria-current="page"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Matching minimal underline filter tabs for in-page toolbars */
+.filter-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 2px 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 150ms var(--ease),
+    border-color 180ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filter-tab:hover {
+    color: var(--p-ink);
+  }
+}
+
+.filter-tab[data-active="true"] {
+  color: var(--p-ink);
+  font-weight: 600;
+  border-bottom-color: var(--p-ink);
+}
+
+/* Borderless floating Leaflet controls matching the soft elevation system */
+.leaflet-container {
+  font-family: var(--font-text);
+  background: #e9f0f8;
+}
+
+.leaflet-bar {
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-float) !important;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+.leaflet-bar a {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 34px !important;
+  font-size: 16px !important;
+  color: var(--p-ink) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--p-line) !important;
+}
+
+.leaflet-bar a:last-child {
+  border-bottom: none !important;
+}
+
+.leaflet-bar a:hover {
+  background: var(--p-surface) !important;
+}
+
+.leaflet-control-scale-line {
+  border: 1.5px solid #475569 !important;
+  border-top: none !important;
+  border-radius: 0 0 6px 6px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #334155 !important;
+  font-family: var(--font-text) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+  padding: 2px 7px !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 11px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #475569 !important;
+  padding: 2px 8px !important;
+  border-radius: 8px 0 0 0 !important;
+}
+
+.leaflet-tooltip {
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-float) !important;
+  padding: 7px 10px !important;
+  color: var(--p-ink) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* Cobalt pin with soft white ring */
+.lolak-pin {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: #2f55d4;
+  box-shadow: 0 4px 12px rgba(47, 85, 212, 0.4);
+}
+
+/* Subtle GPU-only editorial motion (transform & opacity, zero loops, respects reduced-motion) */
+@keyframes editorialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes barScaleX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.editorial-panel {
+  animation: editorialReveal 260ms var(--ease) both;
+}
+
+.editorial-stagger-1 {
+  animation: editorialReveal 280ms var(--ease) 40ms both;
+}
+
+.editorial-stagger-2 {
+  animation: editorialReveal 300ms var(--ease) 90ms both;
+}
+
+.editorial-stagger-3 {
+  animation: editorialReveal 320ms var(--ease) 140ms both;
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: barScaleX 520ms var(--ease) 80ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 18mm;
+  }
+  html,
+  body,
+  #app,
+  main,
+  .app-shell {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-report-shell {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .print-aside {
+    display: block !important;
+    width: 100% !important;
+    border: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .print-only-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    break-inside: avoid;
+  }
+}
