@@ -1,0 +1,903 @@
+{
+  "metadata": {
+    "data_status": "ANALISIS_RIIL_DEM_OSM_ERA5",
+    "status_batas": "BATAS_DESA_RIIL_KEMENDAGRI",
+    "sumber_referensi_desa": "Kemendagri 71.01.12, Terrarium DEM z12, OSM Overpass (ODbL), ERA5 2015-2024",
+    "catatan_penting": "Statistik luas, elevasi, kelerengan, curah hujan ERA5, jumlah bangunan OSM, NNA (edge-effect 500 m), dan multi-ring buffer dihitung langsung dari data open-source riil. Ground check lapangan & survei SUS tetap diperlukan untuk publikasi.",
+    "ringkasan_kecamatan": {
+      "total_luas_ha": 47013.8,
+      "total_bangunan_osm": 7506,
+      "multi_ring_buffer_jalan_pct": {
+        "0-100 m": 98.56,
+        "100-250 m": 1.07,
+        "250-500 m": 0.21,
+        ">500 m": 0.16
+      },
+      "multi_ring_buffer_sungai_pct": {
+        "0-100 m": 2.9,
+        "100-250 m": 8.31,
+        "250-500 m": 17.32,
+        ">500 m": 71.46
+      },
+      "stasiun_hujan_era5": [
+        {
+          "label": "Pesisir Barat (Labuan Uki)",
+          "lat": 0.8585,
+          "lon": 123.9577,
+          "mean_annual_mm": 2919.8
+        },
+        {
+          "label": "Pusat RDTR (Lolak)",
+          "lat": 0.8529,
+          "lon": 124.0285,
+          "mean_annual_mm": 2949.3
+        },
+        {
+          "label": "Pesisir Timur (Solog)",
+          "lat": 0.8901,
+          "lon": 124.0908,
+          "mean_annual_mm": 2981.2
+        },
+        {
+          "label": "Tengah (Pindol)",
+          "lat": 0.7737,
+          "lon": 124.0448,
+          "mean_annual_mm": 3429.9
+        },
+        {
+          "label": "Selatan Hulu (Buntalo Timur)",
+          "lat": 0.7194,
+          "lon": 123.9198,
+          "mean_annual_mm": 2718.0
+        }
+      ]
+    },
+    "validasi_lapangan": {
+      "status": "Menunggu Survei Lapangan",
+      "target_sampel_per_kelas": 50,
+      "target_oa_persen": 85.0,
+      "target_kappa": 0.8,
+      "oa_terukur": null,
+      "kappa_terukur": null
+    },
+    "uji_sus": {
+      "status": "Menunggu Responden (15-30 org)",
+      "target_skor": 68.0,
+      "skor_terukur": null
+    }
+  },
+  "desa": [
+    {
+      "kode_desa": "71.01.12.2014",
+      "nama_desa": "Baturapa",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.782631,
+        123.998411
+      ],
+      "bbox": [
+        123.953626,
+        0.724647,
+        124.03934,
+        0.854239
+      ],
+      "luas_total_ha": 3194.4,
+      "jumlah_bangunan_osm": 0,
+      "elevasi_rata_m": 743.3,
+      "lereng_rata_pct": 45.9,
+      "lereng_gt40_pct": 60.6,
+      "curah_hujan_mm": 3126.5,
+      "nna_t": 0.0,
+      "uji_z": 0.0,
+      "pola_sebaran": "Sampel Kurang",
+      "klt_persen": 0.0,
+      "kb_unit_ha": 0.0,
+      "luas_z1_ha": 271.5,
+      "luas_z2_ha": 306.7,
+      "luas_z3_ha": 2616.2,
+      "pct_dapat_dilanjutkan": 8.5,
+      "pct_dibatasi": 9.6,
+      "pct_dikendalikan_ketat": 81.9
+    },
+    {
+      "kode_desa": "71.01.12.2021",
+      "nama_desa": "Baturapa II",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.782583,
+        123.973522
+      ],
+      "bbox": [
+        123.950305,
+        0.727571,
+        124.012714,
+        0.842567
+      ],
+      "luas_total_ha": 3935.7,
+      "jumlah_bangunan_osm": 0,
+      "elevasi_rata_m": 727.0,
+      "lereng_rata_pct": 46.7,
+      "lereng_gt40_pct": 63.8,
+      "curah_hujan_mm": 3015.3,
+      "nna_t": 0.0,
+      "uji_z": 0.0,
+      "pola_sebaran": "Sampel Kurang",
+      "klt_persen": 0.0,
+      "kb_unit_ha": 0.0,
+      "luas_z1_ha": 251.9,
+      "luas_z2_ha": 314.9,
+      "luas_z3_ha": 3369.0,
+      "pct_dapat_dilanjutkan": 6.4,
+      "pct_dibatasi": 8.0,
+      "pct_dikendalikan_ketat": 85.6
+    },
+    {
+      "kode_desa": "71.01.12.2013",
+      "nama_desa": "Bumbung",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.800815,
+        123.899652
+      ],
+      "bbox": [
+        123.889916,
+        0.788476,
+        123.908865,
+        0.81268
+      ],
+      "luas_total_ha": 357.1,
+      "jumlah_bangunan_osm": 200,
+      "elevasi_rata_m": 77.1,
+      "lereng_rata_pct": 25.5,
+      "lereng_gt40_pct": 29.1,
+      "curah_hujan_mm": 2913.3,
+      "nna_t": 0.18,
+      "uji_z": -22.18,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.62,
+      "kb_unit_ha": 0.56,
+      "luas_z1_ha": 116.1,
+      "luas_z2_ha": 30.7,
+      "luas_z3_ha": 210.3,
+      "pct_dapat_dilanjutkan": 32.5,
+      "pct_dibatasi": 8.6,
+      "pct_dikendalikan_ketat": 58.9
+    },
+    {
+      "kode_desa": "71.01.12.2012",
+      "nama_desa": "Buntalo",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.836242,
+        123.911816
+      ],
+      "bbox": [
+        123.896254,
+        0.824081,
+        123.927097,
+        0.852069
+      ],
+      "luas_total_ha": 598.4,
+      "jumlah_bangunan_osm": 279,
+      "elevasi_rata_m": 47.4,
+      "lereng_rata_pct": 21.8,
+      "lereng_gt40_pct": 26.5,
+      "curah_hujan_mm": 2940.5,
+      "nna_t": 0.244,
+      "uji_z": -24.16,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.51,
+      "kb_unit_ha": 0.47,
+      "luas_z1_ha": 204.7,
+      "luas_z2_ha": 70.0,
+      "luas_z3_ha": 323.7,
+      "pct_dapat_dilanjutkan": 34.2,
+      "pct_dibatasi": 11.7,
+      "pct_dikendalikan_ketat": 54.1
+    },
+    {
+      "kode_desa": "71.01.12.2020",
+      "nama_desa": "Buntalo Selatan",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.802347,
+        123.910434
+      ],
+      "bbox": [
+        123.893009,
+        0.777832,
+        123.922841,
+        0.82636
+      ],
+      "luas_total_ha": 752.0,
+      "jumlah_bangunan_osm": 234,
+      "elevasi_rata_m": 108.5,
+      "lereng_rata_pct": 27.4,
+      "lereng_gt40_pct": 32.7,
+      "curah_hujan_mm": 2918.9,
+      "nna_t": 0.187,
+      "uji_z": -23.8,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.34,
+      "kb_unit_ha": 0.31,
+      "luas_z1_ha": 267.7,
+      "luas_z2_ha": 65.4,
+      "luas_z3_ha": 418.9,
+      "pct_dapat_dilanjutkan": 35.6,
+      "pct_dibatasi": 8.7,
+      "pct_dikendalikan_ketat": 55.7
+    },
+    {
+      "kode_desa": "71.01.12.2019",
+      "nama_desa": "Buntalo Timur",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.719377,
+        123.919834
+      ],
+      "bbox": [
+        123.860225,
+        0.654084,
+        123.966612,
+        0.827429
+      ],
+      "luas_total_ha": 10008.4,
+      "jumlah_bangunan_osm": 0,
+      "elevasi_rata_m": 760.1,
+      "lereng_rata_pct": 36.4,
+      "lereng_gt40_pct": 38.2,
+      "curah_hujan_mm": 2797.7,
+      "nna_t": 0.0,
+      "uji_z": 0.0,
+      "pola_sebaran": "Sampel Kurang",
+      "klt_persen": 0.0,
+      "kb_unit_ha": 0.0,
+      "luas_z1_ha": 1120.9,
+      "luas_z2_ha": 2141.8,
+      "luas_z3_ha": 6745.7,
+      "pct_dapat_dilanjutkan": 11.2,
+      "pct_dibatasi": 21.4,
+      "pct_dikendalikan_ketat": 67.4
+    },
+    {
+      "kode_desa": "71.01.12.2022",
+      "nama_desa": "Diat",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.840407,
+        124.088372
+      ],
+      "bbox": [
+        124.071356,
+        0.799776,
+        124.101572,
+        0.891939
+      ],
+      "luas_total_ha": 1312.5,
+      "jumlah_bangunan_osm": 279,
+      "elevasi_rata_m": 73.3,
+      "lereng_rata_pct": 25.4,
+      "lereng_gt40_pct": 26.5,
+      "curah_hujan_mm": 3060.5,
+      "nna_t": 0.101,
+      "uji_z": -28.74,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.23,
+      "kb_unit_ha": 0.21,
+      "luas_z1_ha": 446.2,
+      "luas_z2_ha": 192.9,
+      "luas_z3_ha": 673.3,
+      "pct_dapat_dilanjutkan": 34.0,
+      "pct_dibatasi": 14.7,
+      "pct_dikendalikan_ketat": 51.3
+    },
+    {
+      "kode_desa": "71.01.12.2025",
+      "nama_desa": "Dulangon",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.85062,
+        124.002065
+      ],
+      "bbox": [
+        123.98579,
+        0.84062,
+        124.021358,
+        0.86362
+      ],
+      "luas_total_ha": 388.7,
+      "jumlah_bangunan_osm": 199,
+      "elevasi_rata_m": 30.4,
+      "lereng_rata_pct": 10.4,
+      "lereng_gt40_pct": 4.4,
+      "curah_hujan_mm": 2965.8,
+      "nna_t": 0.263,
+      "uji_z": -19.89,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.56,
+      "kb_unit_ha": 0.51,
+      "luas_z1_ha": 259.3,
+      "luas_z2_ha": 33.4,
+      "luas_z3_ha": 96.0,
+      "pct_dapat_dilanjutkan": 66.7,
+      "pct_dibatasi": 8.6,
+      "pct_dikendalikan_ketat": 24.7
+    },
+    {
+      "kode_desa": "71.01.12.2008",
+      "nama_desa": "Labuan Uki",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.858556,
+        123.957713
+      ],
+      "bbox": [
+        123.926201,
+        0.845742,
+        123.980143,
+        0.872104
+      ],
+      "luas_total_ha": 756.7,
+      "jumlah_bangunan_osm": 18,
+      "elevasi_rata_m": 23.6,
+      "lereng_rata_pct": 15.4,
+      "lereng_gt40_pct": 14.6,
+      "curah_hujan_mm": 2925.0,
+      "nna_t": 0.905,
+      "uji_z": -0.77,
+      "pola_sebaran": "Acak (Random)",
+      "klt_persen": 0.03,
+      "kb_unit_ha": 0.02,
+      "luas_z1_ha": 486.6,
+      "luas_z2_ha": 75.7,
+      "luas_z3_ha": 194.5,
+      "pct_dapat_dilanjutkan": 64.3,
+      "pct_dibatasi": 10.0,
+      "pct_dikendalikan_ketat": 25.7
+    },
+    {
+      "kode_desa": "71.01.12.2011",
+      "nama_desa": "Lalow",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.886666,
+        124.036632
+      ],
+      "bbox": [
+        124.018645,
+        0.863463,
+        124.052816,
+        0.907387
+      ],
+      "luas_total_ha": 948.2,
+      "jumlah_bangunan_osm": 691,
+      "elevasi_rata_m": 11.2,
+      "lereng_rata_pct": 6.9,
+      "lereng_gt40_pct": 2.9,
+      "curah_hujan_mm": 2975.9,
+      "nna_t": 0.378,
+      "uji_z": -31.27,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.8,
+      "kb_unit_ha": 0.73,
+      "luas_z1_ha": 852.4,
+      "luas_z2_ha": 38.9,
+      "luas_z3_ha": 56.9,
+      "pct_dapat_dilanjutkan": 89.9,
+      "pct_dibatasi": 4.1,
+      "pct_dikendalikan_ketat": 6.0
+    },
+    {
+      "kode_desa": "71.01.12.2005",
+      "nama_desa": "Lolak",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.852928,
+        124.028489
+      ],
+      "bbox": [
+        124.003217,
+        0.821996,
+        124.055883,
+        0.89263
+      ],
+      "luas_total_ha": 1287.1,
+      "jumlah_bangunan_osm": 1203,
+      "elevasi_rata_m": 53.9,
+      "lereng_rata_pct": 14.2,
+      "lereng_gt40_pct": 12.6,
+      "curah_hujan_mm": 2972.5,
+      "nna_t": 0.294,
+      "uji_z": -46.83,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 1.03,
+      "kb_unit_ha": 0.93,
+      "luas_z1_ha": 817.3,
+      "luas_z2_ha": 84.9,
+      "luas_z3_ha": 384.8,
+      "pct_dapat_dilanjutkan": 63.5,
+      "pct_dibatasi": 6.6,
+      "pct_dikendalikan_ketat": 29.9
+    },
+    {
+      "kode_desa": "71.01.12.2018",
+      "nama_desa": "Lolak II",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.83875,
+        124.059683
+      ],
+      "bbox": [
+        124.01986,
+        0.806727,
+        124.081519,
+        0.868021
+      ],
+      "luas_total_ha": 1590.6,
+      "jumlah_bangunan_osm": 199,
+      "elevasi_rata_m": 101.4,
+      "lereng_rata_pct": 26.1,
+      "lereng_gt40_pct": 25.3,
+      "curah_hujan_mm": 3036.6,
+      "nna_t": 0.113,
+      "uji_z": -23.94,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.14,
+      "kb_unit_ha": 0.13,
+      "luas_z1_ha": 486.7,
+      "luas_z2_ha": 222.7,
+      "luas_z3_ha": 881.2,
+      "pct_dapat_dilanjutkan": 30.6,
+      "pct_dibatasi": 14.0,
+      "pct_dikendalikan_ketat": 55.4
+    },
+    {
+      "kode_desa": "71.01.12.2017",
+      "nama_desa": "Lolak Tombolango",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.883418,
+        124.019494
+      ],
+      "bbox": [
+        124.013238,
+        0.863243,
+        124.027391,
+        0.895644
+      ],
+      "luas_total_ha": 242.9,
+      "jumlah_bangunan_osm": 597,
+      "elevasi_rata_m": 9.0,
+      "lereng_rata_pct": 5.2,
+      "lereng_gt40_pct": 0.0,
+      "curah_hujan_mm": 2969.7,
+      "nna_t": 0.402,
+      "uji_z": -27.93,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 2.7,
+      "kb_unit_ha": 2.46,
+      "luas_z1_ha": 194.3,
+      "luas_z2_ha": 9.2,
+      "luas_z3_ha": 39.3,
+      "pct_dapat_dilanjutkan": 80.0,
+      "pct_dibatasi": 3.8,
+      "pct_dikendalikan_ketat": 16.2
+    },
+    {
+      "kode_desa": "71.01.12.2007",
+      "nama_desa": "Mongkoinit",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.860461,
+        124.007286
+      ],
+      "bbox": [
+        123.992132,
+        0.84062,
+        124.022785,
+        0.876581
+      ],
+      "luas_total_ha": 346.2,
+      "jumlah_bangunan_osm": 764,
+      "elevasi_rata_m": 28.9,
+      "lereng_rata_pct": 14.2,
+      "lereng_gt40_pct": 6.9,
+      "curah_hujan_mm": 2961.7,
+      "nna_t": 0.347,
+      "uji_z": -34.51,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 2.43,
+      "kb_unit_ha": 2.21,
+      "luas_z1_ha": 221.6,
+      "luas_z2_ha": 58.2,
+      "luas_z3_ha": 66.5,
+      "pct_dapat_dilanjutkan": 64.0,
+      "pct_dibatasi": 16.8,
+      "pct_dikendalikan_ketat": 19.2
+    },
+    {
+      "kode_desa": "71.01.12.2024",
+      "nama_desa": "Mongkoinit Barat",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.866634,
+        123.98437
+      ],
+      "bbox": [
+        123.96795,
+        0.853188,
+        123.999777,
+        0.880202
+      ],
+      "luas_total_ha": 531.3,
+      "jumlah_bangunan_osm": 288,
+      "elevasi_rata_m": 8.1,
+      "lereng_rata_pct": 4.8,
+      "lereng_gt40_pct": 0.0,
+      "curah_hujan_mm": 2947.5,
+      "nna_t": 0.304,
+      "uji_z": -22.59,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.6,
+      "kb_unit_ha": 0.54,
+      "luas_z1_ha": 490.9,
+      "luas_z2_ha": 21.3,
+      "luas_z3_ha": 19.1,
+      "pct_dapat_dilanjutkan": 92.4,
+      "pct_dibatasi": 4.0,
+      "pct_dikendalikan_ketat": 3.6
+    },
+    {
+      "kode_desa": "71.01.12.2006",
+      "nama_desa": "Motabang",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.878979,
+        123.995485
+      ],
+      "bbox": [
+        123.96765,
+        0.869301,
+        124.00755,
+        0.90372
+      ],
+      "luas_total_ha": 263.3,
+      "jumlah_bangunan_osm": 1056,
+      "elevasi_rata_m": 7.5,
+      "lereng_rata_pct": 5.8,
+      "lereng_gt40_pct": 0.2,
+      "curah_hujan_mm": 2960.4,
+      "nna_t": 0.476,
+      "uji_z": -32.57,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 4.41,
+      "kb_unit_ha": 4.01,
+      "luas_z1_ha": 255.7,
+      "luas_z2_ha": 4.2,
+      "luas_z3_ha": 3.4,
+      "pct_dapat_dilanjutkan": 97.1,
+      "pct_dibatasi": 1.6,
+      "pct_dikendalikan_ketat": 1.3
+    },
+    {
+      "kode_desa": "71.01.12.2026",
+      "nama_desa": "Padang Lalow",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.870723,
+        124.039167
+      ],
+      "bbox": [
+        124.027216,
+        0.860861,
+        124.05097,
+        0.878983
+      ],
+      "luas_total_ha": 281.2,
+      "jumlah_bangunan_osm": 121,
+      "elevasi_rata_m": 45.9,
+      "lereng_rata_pct": 20.1,
+      "lereng_gt40_pct": 17.9,
+      "curah_hujan_mm": 2968.0,
+      "nna_t": 0.28,
+      "uji_z": -15.15,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.47,
+      "kb_unit_ha": 0.43,
+      "luas_z1_ha": 139.5,
+      "luas_z2_ha": 40.2,
+      "luas_z3_ha": 101.5,
+      "pct_dapat_dilanjutkan": 49.6,
+      "pct_dibatasi": 14.3,
+      "pct_dikendalikan_ketat": 36.1
+    },
+    {
+      "kode_desa": "71.01.12.2002",
+      "nama_desa": "Pindol",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.773653,
+        124.044756
+      ],
+      "bbox": [
+        124.005704,
+        0.715497,
+        124.08003,
+        0.825384
+      ],
+      "luas_total_ha": 5763.0,
+      "jumlah_bangunan_osm": 150,
+      "elevasi_rata_m": 579.6,
+      "lereng_rata_pct": 46.5,
+      "lereng_gt40_pct": 63.2,
+      "curah_hujan_mm": 3313.3,
+      "nna_t": 0.061,
+      "uji_z": -21.99,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.03,
+      "kb_unit_ha": 0.03,
+      "luas_z1_ha": 224.8,
+      "luas_z2_ha": 507.1,
+      "luas_z3_ha": 5031.1,
+      "pct_dapat_dilanjutkan": 3.9,
+      "pct_dibatasi": 8.8,
+      "pct_dikendalikan_ketat": 87.3
+    },
+    {
+      "kode_desa": "71.01.12.2016",
+      "nama_desa": "Pindolili",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.819823,
+        124.018478
+      ],
+      "bbox": [
+        123.995681,
+        0.786466,
+        124.047365,
+        0.846114
+      ],
+      "luas_total_ha": 1809.8,
+      "jumlah_bangunan_osm": 105,
+      "elevasi_rata_m": 285.8,
+      "lereng_rata_pct": 41.6,
+      "lereng_gt40_pct": 54.9,
+      "curah_hujan_mm": 3058.0,
+      "nna_t": 0.092,
+      "uji_z": -17.79,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.06,
+      "kb_unit_ha": 0.06,
+      "luas_z1_ha": 219.0,
+      "luas_z2_ha": 188.2,
+      "luas_z3_ha": 1402.6,
+      "pct_dapat_dilanjutkan": 12.1,
+      "pct_dibatasi": 10.4,
+      "pct_dikendalikan_ketat": 77.5
+    },
+    {
+      "kode_desa": "71.01.12.2009",
+      "nama_desa": "Pinogaluman",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.844755,
+        123.984682
+      ],
+      "bbox": [
+        123.971785,
+        0.829057,
+        123.994772,
+        0.85665
+      ],
+      "luas_total_ha": 408.6,
+      "jumlah_bangunan_osm": 14,
+      "elevasi_rata_m": 33.5,
+      "lereng_rata_pct": 16.4,
+      "lereng_gt40_pct": 11.4,
+      "curah_hujan_mm": 2957.5,
+      "nna_t": 0.074,
+      "uji_z": -6.63,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.04,
+      "kb_unit_ha": 0.03,
+      "luas_z1_ha": 228.4,
+      "luas_z2_ha": 58.4,
+      "luas_z3_ha": 121.8,
+      "pct_dapat_dilanjutkan": 55.9,
+      "pct_dibatasi": 14.3,
+      "pct_dikendalikan_ketat": 29.8
+    },
+    {
+      "kode_desa": "71.01.12.2023",
+      "nama_desa": "Pinogaluman Timur",
+      "basis_rencana": "RDTR (Perbup 26/2021)",
+      "centroid": [
+        0.835422,
+        123.999245
+      ],
+      "bbox": [
+        123.990717,
+        0.821381,
+        124.009253,
+        0.847854
+      ],
+      "luas_total_ha": 277.8,
+      "jumlah_bangunan_osm": 0,
+      "elevasi_rata_m": 82.8,
+      "lereng_rata_pct": 27.2,
+      "lereng_gt40_pct": 30.7,
+      "curah_hujan_mm": 2986.3,
+      "nna_t": 0.0,
+      "uji_z": 0.0,
+      "pola_sebaran": "Sampel Kurang",
+      "klt_persen": 0.0,
+      "kb_unit_ha": 0.0,
+      "luas_z1_ha": 97.2,
+      "luas_z2_ha": 30.3,
+      "luas_z3_ha": 150.3,
+      "pct_dapat_dilanjutkan": 35.0,
+      "pct_dibatasi": 10.9,
+      "pct_dikendalikan_ketat": 54.1
+    },
+    {
+      "kode_desa": "71.01.12.2010",
+      "nama_desa": "Sauk",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.754945,
+        123.959389
+      ],
+      "bbox": [
+        123.922168,
+        0.679332,
+        123.994356,
+        0.843129
+      ],
+      "luas_total_ha": 4396.9,
+      "jumlah_bangunan_osm": 0,
+      "elevasi_rata_m": 770.7,
+      "lereng_rata_pct": 42.4,
+      "lereng_gt40_pct": 53.3,
+      "curah_hujan_mm": 2926.3,
+      "nna_t": 0.0,
+      "uji_z": 0.0,
+      "pola_sebaran": "Sampel Kurang",
+      "klt_persen": 0.0,
+      "kb_unit_ha": 0.0,
+      "luas_z1_ha": 277.0,
+      "luas_z2_ha": 558.4,
+      "luas_z3_ha": 3561.5,
+      "pct_dapat_dilanjutkan": 6.3,
+      "pct_dibatasi": 12.7,
+      "pct_dikendalikan_ketat": 81.0
+    },
+    {
+      "kode_desa": "71.01.12.2003",
+      "nama_desa": "Solog",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.890173,
+        124.090763
+      ],
+      "bbox": [
+        124.070789,
+        0.846584,
+        124.108955,
+        0.923424
+      ],
+      "luas_total_ha": 1298.5,
+      "jumlah_bangunan_osm": 422,
+      "elevasi_rata_m": 20.3,
+      "lereng_rata_pct": 11.3,
+      "lereng_gt40_pct": 8.8,
+      "curah_hujan_mm": 2987.7,
+      "nna_t": 0.157,
+      "uji_z": -33.12,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.36,
+      "kb_unit_ha": 0.32,
+      "luas_z1_ha": 851.8,
+      "luas_z2_ha": 135.0,
+      "luas_z3_ha": 311.6,
+      "pct_dapat_dilanjutkan": 65.6,
+      "pct_dibatasi": 10.4,
+      "pct_dikendalikan_ketat": 24.0
+    },
+    {
+      "kode_desa": "71.01.12.2004",
+      "nama_desa": "Tandu",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.876437,
+        124.076058
+      ],
+      "bbox": [
+        124.06039,
+        0.835061,
+        124.086583,
+        0.921352
+      ],
+      "luas_total_ha": 1016.0,
+      "jumlah_bangunan_osm": 306,
+      "elevasi_rata_m": 104.8,
+      "lereng_rata_pct": 21.5,
+      "lereng_gt40_pct": 21.7,
+      "curah_hujan_mm": 2997.3,
+      "nna_t": 0.129,
+      "uji_z": -29.14,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.33,
+      "kb_unit_ha": 0.3,
+      "luas_z1_ha": 493.8,
+      "luas_z2_ha": 115.8,
+      "luas_z3_ha": 406.4,
+      "pct_dapat_dilanjutkan": 48.6,
+      "pct_dibatasi": 11.4,
+      "pct_dikendalikan_ketat": 40.0
+    },
+    {
+      "kode_desa": "71.01.12.2001",
+      "nama_desa": "Totabuan",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.754784,
+        124.086473
+      ],
+      "bbox": [
+        124.058004,
+        0.713676,
+        124.112266,
+        0.806727
+      ],
+      "luas_total_ha": 3719.0,
+      "jumlah_bangunan_osm": 9,
+      "elevasi_rata_m": 389.4,
+      "lereng_rata_pct": 46.3,
+      "lereng_gt40_pct": 65.5,
+      "curah_hujan_mm": 3252.0,
+      "nna_t": 0.022,
+      "uji_z": -5.61,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.0,
+      "kb_unit_ha": 0.0,
+      "luas_z1_ha": 305.0,
+      "luas_z2_ha": 238.0,
+      "luas_z3_ha": 3176.0,
+      "pct_dapat_dilanjutkan": 8.2,
+      "pct_dibatasi": 6.4,
+      "pct_dikendalikan_ketat": 85.4
+    },
+    {
+      "kode_desa": "71.01.12.2015",
+      "nama_desa": "Tuyat",
+      "basis_rencana": "RTRW (Perda 2/2014)",
+      "centroid": [
+        0.87998,
+        124.061018
+      ],
+      "bbox": [
+        124.046451,
+        0.844394,
+        124.075762,
+        0.915726
+      ],
+      "luas_total_ha": 1529.5,
+      "jumlah_bangunan_osm": 372,
+      "elevasi_rata_m": 71.8,
+      "lereng_rata_pct": 20.2,
+      "lereng_gt40_pct": 21.3,
+      "curah_hujan_mm": 2988.7,
+      "nna_t": 0.149,
+      "uji_z": -31.41,
+      "pola_sebaran": "Mengelompok (Clustered)",
+      "klt_persen": 0.27,
+      "kb_unit_ha": 0.24,
+      "luas_z1_ha": 799.9,
+      "luas_z2_ha": 168.2,
+      "luas_z3_ha": 561.3,
+      "pct_dapat_dilanjutkan": 52.3,
+      "pct_dibatasi": 11.0,
+      "pct_dikendalikan_ketat": 36.7
+    }
+  ]
+}
