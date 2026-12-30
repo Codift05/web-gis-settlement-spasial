@@ -1,22 +1,45 @@
 # WebGIS Pengendalian Permukiman (Spatial Control WebGIS)
 
 **Sistem Informasi Spasial Cek Kelayakan & Pengendalian Permukiman Kecamatan Lolak, Kabupaten Bolaang Mongondow**  
-Arsitektur: Cloud-GIS (Google Earth Engine + Google Colab) → **Vite + Vue 3 + Tailwind CSS + Leaflet + Rust WebAssembly (WASM)** → Vercel.
+Arsitektur: Data Spasial Terbuka (Python / GEE / Colab) → **Vite + Vue 3 + Tailwind CSS + Leaflet + Rust WebAssembly (WASM)** → Vercel.
 
-> Bahasa Inggris / English version: see [README.en.md](README.en.md).  
-> Penelitian: *"Analisis Karakteristik dan Pengendalian Sebaran Permukiman Berbasis WebGIS di Kecamatan Lolak, Kabupaten Bolaang Mongondow"*  
-> Peneliti: Miftahuddin S. Arsyad (Researcher & Software Engineer) & Siti Rahma Daeng Palalo (Urban & Regional Planning Researcher) — Sam Ratulangi University, 2026.
+> English version: see [README.en.md](README.en.md).
 
 ---
 
-## Status Data Saat Ini (Transparansi Ilmiah)
+## Publikasi Preprint & DOI
 
-File `public/data/zona_pengendalian_lolak.geojson` dan `public/data/ringkasan_26_desa.json` saat ini adalah **data prototipe awal (`PROTOTIPE_INDIKATIF_PRA_GEE`)** yang dibangun dari:
-- Daftar resmi **26 desa Kecamatan Lolak** dan pembagian cakupan **RDTR Perbup Bolmong No. 26/2021 (12 desa)** vs **RTRW Perda No. 2/2014 (14 desa)**.
-- Koordinat pusat (*centroid*) riil desa untuk partisi Voronoi tanpa *gap/overlap* internal.
-- Skor SKL, nilai NNA ($T$, $Z$), KLT, KB, dan luas zona bersifat simulasi untuk pengujian UI, mesin Rust WASM, dan *benchmark* sistem.
+Naskah ilmiah untuk sistem ini telah dipublikasikan sebagai **Preprint** (lisensi **CC BY 4.0**, Desember 2026):
 
-**Mengganti dengan data riset final:** jalankan `ggee-colab/01_gee_extract_lolak.js` di Google Earth Engine, lalu proses di `ggee-colab/02_colab_nna_skl_overlay.ipynb`, kemudian timpa kedua file di `public/data/` (skema properti wajib sesuai PRD Bagian 5.2). Tidak ada perubahan kode frontend yang diperlukan.
+- **Judul:** *WebGIS-Based Settlement Spatial Analysis and Control in Lolak District Using Open Geospatial Data and Rust WebAssembly*
+- **Penulis:**
+  - **Miftahuddin S. Arsyad** — Teknik Informatika, Jurusan Teknik Elektro, Universitas Sam Ratulangi ([ORCID](https://orcid.org/0009-0004-9767-3005))
+  - **Siti Rahma Daeng Palalo** — Perencanaan Wilayah dan Kota, Jurusan Arsitektur, Universitas Sam Ratulangi
+- **DOI:** [`10.13140/RG.2.2.30684.01923`](https://doi.org/10.13140/RG.2.2.30684.01923)
+- **ResearchGate:** [Halaman Publikasi Preprint](https://www.researchgate.net/publication/420021422_WebGIS-Based_Settlement_Spatial_Analysis_and_Control_in_Lolak_District_Using_Open_Geospatial_Data_and_Rust_WebAssembly)
+- **File PDF:** [`paper_ieee_webgis_lolak.pdf`](paper_ieee_webgis_lolak.pdf) (format IEEE Conference, 6 halaman)
+
+### Cara Mengutip
+
+```text
+Arsyad, M. S., & Daeng Palalo, S. R. (2026). WebGIS-Based Settlement Spatial
+Analysis and Control in Lolak District Using Open Geospatial Data and Rust
+WebAssembly. Preprint, ResearchGate. https://doi.org/10.13140/RG.2.2.30684.01923
+```
+
+---
+
+## Status Data Spasial (`ANALISIS_RIIL_DEM_OSM_ERA5`)
+
+Dataset aktif di `public/data/` dihasilkan secara lokal dan reproduksibel oleh `scripts/run_spatial_analysis_local.py` dari sumber terbuka riil:
+- **Batas 26 desa Kemendagri (`71.01.12`)** seluas **47.013,8 ha** (`12` desa RDTR Perbup Bolmong No. 26/2021 = `7.322,6 ha`; `14` desa RTRW Perda No. 2/2014 = `39.691,2 ha`).
+- **AWS Open Data Terrarium DEM** (zoom 12, `~38,2 m/px`, 16 tile) untuk elevasi, kelerengan (`%`), batas lereng `>40%`, dan proksi drainase TPI.
+- **OpenStreetMap Overpass API (ODbL):** `7.506` bangunan di dalam batas 26 desa, `822` ruas jalan (`76` jalan utama ditampilkan), dan `43` sungai/aliran air.
+- **Open-Meteo ERA5 Historical Archive (2015–2024):** 5 stasiun sampel (`2.718,0–3.429,9 mm/th`).
+
+**Hasil utama:** `10.380,2 ha` (**22,1%**) Dapat Dilanjutkan (`Z1`), `5.710,5 ha` (**12,1%**) Dibatasi (`Z2`), dan `30.922,9 ha` (**65,8%**) Dikendalikan Ketat (`Z3`) dalam `372` poligon (`374,3 KB` / `37,9 KB` gzip).
+
+*Catatan keterbatasan / saran lanjutan:* parameter rawan bencana lokal (`BPBD/InaRISK`), geologi (`ESDM`), dan jenis tanah (`BBSDLP`) masih memakai proksi fisik DEM/hidrologi; 5 desa pedalaman (`Baturapa`, `Baturapa II`, `Buntalo Timur`, `Pinogaluman Timur`, `Sauk`) belum memiliki bangunan terpetakan di OSM; validasi lapangan (*ground check* OA ≥ 85%, Kappa ≥ 0,80) dan survei SUS (≥ 68) didokumentasikan pada tab **Saran Lanjutan**.
 
 ---
 
@@ -24,31 +47,37 @@ File `public/data/zona_pengendalian_lolak.geojson` dan `public/data/ringkasan_26
 
 ```text
 webGIS/
+├── docs/
+│   ├── hasil_analisis_lolak.md          # Ringkasan tabel hasil analisis spasial
+│   └── ieee_paper/                      # Sumber HTML/CSS paper IEEE, script grafik, & figures
 ├── ggee-colab/
-│   ├── 01_gee_extract_lolak.js          # Ekstraksi DEM, CHIRPS, Sentinel-2, Open Buildings v3
-│   └── 02_colab_nna_skl_overlay.ipynb   # NNA (edge-effect 500 m), SKL, Overlay Tabel 3.4, Confusion Matrix
+│   ├── 01_gee_extract_lolak.js          # Skrip pendamping Google Earth Engine
+│   └── 02_colab_nna_skl_overlay.ipynb   # Notebook pendamping Google Colab
 ├── rust-spatial/
-│   ├── Cargo.toml                       # wasm-bindgen, geo, serde, serde-wasm-bindgen, serde_json
+│   ├── Cargo.toml                       # wasm-bindgen, geo 0.28, serde, serde-wasm-bindgen
 │   └── src/lib.rs                       # load_geojson, check_location, calc_nearest_distance, batch_check_locations
 ├── scripts/
-│   └── generate_prototype_data.py       # Generator data prototipe indikatif awal (Voronoi 26 desa)
+│   └── run_spatial_analysis_local.py    # Pipeline Python riil DEM + OSM + ERA5
 ├── src/
-│   ├── components/                      # MapCanvas, LayerControl, ResultCard, VillageDashboard, MethodologyPanel, BenchmarkPanel
-│   ├── composables/                     # useWasmSpatial.ts & useJsSpatial.ts (fallback + benchmark)
-│   ├── types/spatial.ts
-│   └── wasm/                            # Paket hasil kompilasi Rust WASM (commit ke Git untuk Vercel)
+│   ├── components/                      # MapCanvas, LayerControl, ResultCard, PrintMiniMap, VillageDashboard, VisualResults, DataSourcesPanel, MethodologyPanel, BenchmarkPanel, FutureWorkPanel, AboutTestingPanel
+│   ├── composables/                     # useWasmSpatial.ts, useJsSpatial.ts, useI18n.ts
+│   └── wasm/                            # Paket Rust WASM terkompilasi (di-commit untuk Vercel)
 ├── public/data/
-│   ├── zona_pengendalian_lolak.geojson  # Poligon 3 zona pengendalian (< 5 MB, EPSG:4326)
-│   └── ringkasan_26_desa.json           # Statistik agregat per desa
-├── vercel.json                          # Header MIME application/wasm & konfigurasi SPA
+│   ├── zona_pengendalian_lolak.geojson  # 372 poligon zona pengendalian (374,3 KB, EPSG:4326)
+│   ├── batas_26_desa_lolak.geojson      # Batas resmi 26 desa Kemendagri
+│   ├── ringkasan_26_desa.json           # Statistik agregat 26 desa
+│   ├── osm_roads_lolak.geojson          # 76 ruas jalan utama OSM
+│   └── osm_waterways_lolak.geojson      # 43 ruas sungai OSM
+├── paper_ieee_webgis_lolak.pdf          # Preprint IEEE (6 halaman)
+├── vercel.json                          # Header MIME application/wasm & SPA rewrite
 └── package.json
 ```
 
 ---
 
-## Catatan Geodesi Penting
+## Catatan Geodesi
 
-Kecamatan Lolak berada di **±0,72°–0,90° LU** (utara khatulistiwa). Seluruh perhitungan metrik (luas, *buffer* 500 m, NNA, KLT/KB, *overlay*) di skrip GEE dan Colab menggunakan **`EPSG:32651` (WGS 84 / UTM Zone 51N)**, lalu dikonversi ke **`EPSG:4326`** saat diekspor ke WebGIS.
+Kecamatan Lolak berada di utara khatulistiwa (**±0,65°–0,92° LU**, **123,86°–124,11° BT**). Skrip pendamping GEE/Colab memakai **`EPSG:32651` (WGS 84 / UTM Zone 51N)**, pipeline Python lokal memakai proyeksi ekuirektangular metrik di pusat `0,80° LU` (galat `<0,1%` pada ~30 km), dan keluaran GeoJSON WebGIS menggunakan **`EPSG:4326`**.
 
 ---
 
@@ -68,17 +97,6 @@ npm run dev
 # 4. Build produksi (dipakai Vercel)
 npm run build
 ```
-
-> **Pola Pre-compiled WASM untuk Vercel:** Commit folder `src/wasm/` hasil `npm run wasm:build` ke GitHub sehingga Vercel hanya menjalankan `npm run build` tanpa perlu memasang toolchain Rust.
-
----
-
-## Protokol Pengujian & Validasi
-
-1. **Akurasi Spasial (*Ground Check*):** ≥ 50 titik/kelas (*stratified random sampling*), *Confusion Matrix* di Colab (target OA ≥ 85%, Kappa ≥ 0,80).
-2. **Black-Box Testing:** Uji skenario FR-01 s.d. FR-08 di laptop dan ponsel.
-3. **Benchmark Rust WASM vs JS:** Jalankan langsung pada tab **Benchmark WASM** (100 / 1.000 / 5.000 kueri deterministik) dan salin tabel Markdown ke Bab IV.
-4. **System Usability Scale (SUS):** 15–30 responden (target skor ≥ 68).
 
 ---
 

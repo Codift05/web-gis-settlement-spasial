@@ -162,10 +162,10 @@ const stackGroups = computed(() => [
           </p>
         </div>
 
-        <!-- Clean inline authors block (no dark box) -->
+        <!-- Clean inline authors & publication block (no dark box) -->
         <div class="border-t border-[#e5e7eb] pt-4 text-[13.5px] lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <p class="text-[11.5px] font-medium text-[#64748b]">
-            {{ isEn ? 'Authors · Sam Ratulangi University · 2026' : 'Penulis · Universitas Sam Ratulangi · 2026' }}
+            {{ isEn ? 'Authors · Sam Ratulangi University · December 2026' : 'Penulis · Universitas Sam Ratulangi · Desember 2026' }}
           </p>
           <p class="mt-2 font-semibold text-[#0f172a]">
             Miftahuddin S. Arsyad
@@ -175,6 +175,43 @@ const stackGroups = computed(() => [
             Siti Rahma Daeng Palalo
             <span class="font-normal text-[#64748b]"> · {{ isEn ? 'Urban & Regional Planning' : 'Perencanaan Wilayah & Kota' }}</span>
           </p>
+
+          <dl class="mt-3.5 space-y-1.5 border-t border-[#e5e7eb] pt-3 text-[12.5px]">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <dt class="text-[#64748b]">DOI (CC BY 4.0)</dt>
+              <dd>
+                <a
+                  href="https://doi.org/10.13140/RG.2.2.30684.01923"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono-num font-medium text-[#0f172a] underline decoration-[#94a3b8] underline-offset-2 transition-colors hover:decoration-[#0f172a]"
+                >
+                  10.13140/RG.2.2.30684.01923
+                </a>
+              </dd>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <dt class="text-[#64748b]">{{ isEn ? 'Preprint' : 'Publikasi' }}</dt>
+              <dd class="flex items-center gap-3">
+                <a
+                  href="https://www.researchgate.net/publication/420021422_WebGIS-Based_Settlement_Spatial_Analysis_and_Control_in_Lolak_District_Using_Open_Geospatial_Data_and_Rust_WebAssembly"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-[#0f172a] underline decoration-[#94a3b8] underline-offset-2 transition-colors hover:decoration-[#0f172a]"
+                >
+                  ResearchGate
+                </a>
+                <a
+                  href="https://github.com/Codift05/web-gis-settlement-spasial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-[#0f172a] underline decoration-[#94a3b8] underline-offset-2 transition-colors hover:decoration-[#0f172a]"
+                >
+                  GitHub
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </header>

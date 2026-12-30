@@ -6,4 +6,6 @@ rust-spatial/target/
 .env.local
 .DS_Store
 *.log
+prd-webgis-pengendalian-permukiman-lolak.md
+paper_webgis.pdf
 # Catatan: folder src/wasm/ SENGAJA di-commit agar Vercel cukup menjalankan `npm run build`.
