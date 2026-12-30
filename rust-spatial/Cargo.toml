@@ -1,0 +1,19 @@
+[package]
+name = "rust-spatial"
+version = "0.1.0"
+edition = "2021"
+description = "Mesin komputasi spasial Rust WebAssembly untuk Si-Lolak WebGIS (point-in-polygon & jarak sempadan)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+geo = "0.28"
+serde = { version = "1.0", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+serde_json = "1.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
