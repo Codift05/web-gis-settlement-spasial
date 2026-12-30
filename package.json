@@ -1,0 +1,29 @@
+{
+  "name": "spatial-control-webgis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spatial Control WebGIS — Sistem Analisis Kelayakan Lahan dan Pengendalian Sebaran Permukiman berbasis Cloud-GIS dan Rust WebAssembly",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "wasm:build": "wasm-pack build rust-spatial --target web --out-dir ../src/wasm",
+    "data:generate": "python3 scripts/generate_prototype_data.py"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "leaflet": "^1.9.4",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/leaflet": "^1.9.16",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.3.1",
+    "vue-tsc": "^2.2.8"
+  }
+}

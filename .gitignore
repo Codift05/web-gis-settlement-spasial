@@ -1,0 +1,9 @@
+node_modules/
+dist/
+rust-spatial/target/
+.taste-skill/
+.env
+.env.local
+.DS_Store
+*.log
+# Catatan: folder src/wasm/ SENGAJA di-commit agar Vercel cukup menjalankan `npm run build`.
