@@ -105,15 +105,15 @@ function formatDistance(m: number): string {
 </script>
 
 <template>
-  <aside class="print-aside flex min-h-0 flex-col border-t border-[#e5e7eb] bg-white lg:h-full lg:overflow-hidden lg:border-l lg:border-t-0">
+  <aside class="print-aside flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain border-t border-[#e5e7eb] bg-white lg:h-full lg:overflow-hidden lg:border-l lg:border-t-0">
     <!-- Query Controls (clean flat white, zero blue gradient, crisp 8px controls) -->
-    <div class="shrink-0 border-b border-[#e5e7eb] bg-white p-4 sm:p-5 lg:py-4 no-print">
+    <div class="shrink-0 border-b border-[#e5e7eb] bg-white p-3.5 sm:p-5 lg:py-4 no-print">
       <h2 class="text-[15.5px] font-semibold tracking-[-0.015em] text-[#0f172a]">{{ t.result.heading }}</h2>
       <p class="mt-0.5 text-[12.5px] leading-snug text-[#64748b]">
         {{ t.result.intro }}
       </p>
 
-      <form class="mt-3 space-y-2.5" @submit.prevent="submitCoords">
+      <form class="mt-2.5 space-y-2.5" @submit.prevent="submitCoords">
         <div class="grid grid-cols-2 gap-2">
           <label class="block">
             <span class="mb-1 block text-[11.5px] font-medium text-[#475569]">{{ t.result.latLabel }}</span>
@@ -122,7 +122,7 @@ function formatDistance(m: number): string {
               type="text"
               inputmode="decimal"
               placeholder="0.858000"
-              class="h-9 w-full rounded-[8px] border border-[#d1d5db] bg-white px-2.5 font-mono-num text-[13px] text-[#0f172a] transition-colors focus:border-[#0f172a]"
+              class="h-10 w-full rounded-[8px] border border-[#d1d5db] bg-white px-2.5 font-mono-num text-[16px] text-[#0f172a] transition-colors focus:border-[#0f172a] sm:h-9 sm:text-[13px]"
             />
           </label>
           <label class="block">
@@ -132,7 +132,7 @@ function formatDistance(m: number): string {
               type="text"
               inputmode="decimal"
               placeholder="124.000300"
-              class="h-9 w-full rounded-[8px] border border-[#d1d5db] bg-white px-2.5 font-mono-num text-[13px] text-[#0f172a] transition-colors focus:border-[#0f172a]"
+              class="h-10 w-full rounded-[8px] border border-[#d1d5db] bg-white px-2.5 font-mono-num text-[16px] text-[#0f172a] transition-colors focus:border-[#0f172a] sm:h-9 sm:text-[13px]"
             />
           </label>
         </div>
@@ -161,7 +161,7 @@ function formatDistance(m: number): string {
     </div>
 
     <!-- Evaluation Output -->
-    <div class="min-h-0 flex-1 overflow-y-auto overscroll-none p-4 sm:p-5 lg:py-4 print-only-card">
+    <div class="min-h-0 flex-1 p-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:p-5 lg:overflow-y-auto lg:overscroll-contain lg:py-4 lg:pb-4 print-only-card">
       <!-- Formal Print-Only Report Header (hidden on screen, crisp single-page letter on print/PDF) -->
       <div class="mb-6 hidden border-b-2 border-[#0f172a] pb-4 print:block">
         <p class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#64748b]">
@@ -254,23 +254,23 @@ function formatDistance(m: number): string {
             {{ t.result.distanceHeading.replace(/\s*\(WASM\)/i, '') }}
           </p>
           <div class="grid grid-cols-3 divide-x divide-[#e5e7eb]">
-            <div class="pr-2">
-              <p class="font-mono-num text-[14px] font-semibold text-[#0f172a]">
+            <div class="min-w-0 pr-2">
+              <p class="truncate font-mono-num text-[13.5px] font-semibold text-[#0f172a] sm:text-[14px]">
                 {{ formatDistance(result.nearest_border_distance_m) }}
               </p>
-              <p class="mt-0.5 text-[11.5px] text-[#64748b]">{{ t.result.distBorder }}</p>
+              <p class="mt-0.5 text-[11px] text-[#64748b] sm:text-[11.5px]">{{ t.result.distBorder }}</p>
             </div>
-            <div class="px-3">
-              <p class="font-mono-num text-[14px] font-semibold text-[#0f172a]">
+            <div class="min-w-0 px-2 sm:px-3">
+              <p class="truncate font-mono-num text-[13.5px] font-semibold text-[#0f172a] sm:text-[14px]">
                 {{ formatDistance(result.nearest_coastal_distance_m) }}
               </p>
-              <p class="mt-0.5 text-[11.5px] text-[#64748b]">{{ t.result.distCoast }}</p>
+              <p class="mt-0.5 text-[11px] text-[#64748b] sm:text-[11.5px]">{{ t.result.distCoast }}</p>
             </div>
-            <div class="pl-3">
-              <p class="font-mono-num text-[14px] font-semibold text-[#0f172a]">
+            <div class="min-w-0 pl-2 sm:pl-3">
+              <p class="truncate font-mono-num text-[13.5px] font-semibold text-[#0f172a] sm:text-[14px]">
                 {{ formatDistance(result.nearest_river_distance_m) }}
               </p>
-              <p class="mt-0.5 text-[11.5px] text-[#64748b]">{{ t.result.distRiver }}</p>
+              <p class="mt-0.5 text-[11px] text-[#64748b] sm:text-[11.5px]">{{ t.result.distRiver }}</p>
             </div>
           </div>
         </div>

@@ -191,13 +191,13 @@ const regulations = computed(() =>
 </script>
 
 <template>
-  <article class="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
+  <article class="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
     <!-- Editorial Page Header -->
-    <header class="border-b border-[#0f172a] pb-7">
-      <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
+    <header class="border-b border-[#0f172a] pb-6 sm:pb-7">
+      <h1 class="text-[26px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
         {{ t.methodology.title }}
       </h1>
-      <p class="mt-3 max-w-[64ch] text-[15.5px] leading-[1.6] text-[#475569]" style="text-wrap: pretty">
+      <p class="mt-2.5 max-w-[64ch] text-[14.5px] leading-[1.6] text-[#475569] sm:mt-3 sm:text-[15.5px]" style="text-wrap: pretty">
         {{ t.methodology.subtitle }}
       </p>
     </header>
@@ -360,7 +360,10 @@ const regulations = computed(() =>
           </p>
         </div>
 
-        <div class="overflow-x-auto">
+        <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+          {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+        </p>
+        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table class="w-full min-w-[640px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
             <thead>
               <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">
@@ -417,7 +420,10 @@ const regulations = computed(() =>
           </p>
         </div>
 
-        <div class="overflow-x-auto">
+        <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+          {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+        </p>
+        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table class="w-full min-w-[680px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
             <thead>
               <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">
@@ -464,7 +470,10 @@ const regulations = computed(() =>
           </p>
         </div>
 
-        <div class="overflow-x-auto">
+        <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+          {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+        </p>
+        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table class="w-full min-w-[640px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
             <thead>
               <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">

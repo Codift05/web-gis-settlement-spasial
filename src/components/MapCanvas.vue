@@ -428,8 +428,8 @@ watch(() => props.selectedPoint, syncPin, { deep: true });
   <div class="relative h-full w-full overflow-hidden bg-[#f4f4f4]">
     <div ref="containerEl" class="h-full w-full" :aria-label="t.map.ariaLabel" />
 
-    <!-- Top-right controls -->
-    <div class="absolute right-3 top-3 z-[500] flex flex-col items-end gap-2">
+    <!-- Top-right controls (stay fixed in corner even when desktop layer popover opens) -->
+    <div class="absolute right-2.5 top-2.5 z-[500] flex flex-col items-end gap-2 sm:right-3 sm:top-3">
       <LayerControl
         :layers="layers"
         :opacity="opacity"
@@ -440,16 +440,16 @@ watch(() => props.selectedPoint, syncPin, { deep: true });
       />
       <button
         type="button"
-        class="btn-t btn-t--compact border border-[#e5e7eb] bg-white text-[#0f172a] shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:bg-[#f8fafc] no-print"
+        class="btn-t btn-t--compact whitespace-nowrap border border-[#e5e7eb] bg-white text-[#0f172a] shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:bg-[#f8fafc] no-print"
         @click="fitOverview"
       >
         {{ t.map.zoomFull }}
       </button>
     </div>
 
-    <!-- North arrow (crisp monochrome compass chip) -->
+    <!-- North arrow (below zoom buttons on mobile to guarantee zero overlap with LayerControl) -->
     <div
-      class="pointer-events-none absolute left-[60px] top-3 z-[400] flex h-11 w-9 flex-col items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white/96 shadow-[0_2px_8px_rgba(15,23,42,0.06)] no-print"
+      class="pointer-events-none absolute left-2.5 top-[102px] z-[400] flex h-11 w-10 flex-col items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-white/96 shadow-[0_2px_8px_rgba(15,23,42,0.06)] sm:left-[60px] sm:top-3 sm:w-9 sm:rounded-[8px] no-print"
       :aria-label="t.map.northAria"
     >
       <span class="font-mono-num text-[10px] font-semibold leading-none text-[#0f172a]">{{ t.map.northLabel }}</span>
@@ -466,7 +466,7 @@ watch(() => props.selectedPoint, syncPin, { deep: true });
       :aria-label="t.layer.basemap"
     >
       <button
-        v-for="mode in (['positron', 'topo', 'satellite', 'dark'] as BasemapMode[])"
+        v-for="mode in (['satellite', 'topo', 'positron', 'dark'] as BasemapMode[])"
         :key="mode"
         type="button"
         class="rounded-[6px] px-2.5 py-1 text-[12px] font-medium transition-[background-color,color] duration-150"
@@ -485,55 +485,55 @@ watch(() => props.selectedPoint, syncPin, { deep: true });
       {{ cursorCoords.lat.toFixed(5) }}° N, {{ cursorCoords.lon.toFixed(5) }}° E · EPSG:4326
     </div>
 
-    <!-- Dynamic floating cartographic legend (crisp hairline card) -->
+    <!-- Dynamic floating cartographic legend (compact on mobile, clear of attribution & scale) -->
     <div
-      class="absolute bottom-7 right-2.5 z-[400] rounded-[10px] border border-[#e5e7eb] bg-white/96 px-3 py-2.5 text-[11.5px] shadow-[0_2px_12px_rgba(15,23,42,0.07)] backdrop-blur-sm sm:right-3 sm:px-3.5 sm:py-2.5 sm:text-[12.5px] no-print"
+      class="absolute bottom-6 right-2.5 z-[400] max-w-[168px] rounded-[9px] border border-[#e5e7eb] bg-white/96 px-2.5 py-1.5 text-[10.5px] leading-tight shadow-[0_2px_10px_rgba(15,23,42,0.07)] backdrop-blur-sm sm:bottom-7 sm:right-3 sm:max-w-none sm:rounded-[10px] sm:px-3.5 sm:py-2.5 sm:text-[12.5px] sm:leading-normal no-print"
     >
       <template v-if="layers.planBasis">
-        <p class="mb-2 font-medium text-[#111111]">{{ t.map.legendPlanTitle }}</p>
-        <div class="space-y-1.5 text-[#333333]">
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#206389]" />
+        <p class="mb-1 font-medium text-[#111111] sm:mb-2">{{ t.map.legendPlanTitle }}</p>
+        <div class="space-y-1 text-[#333333] sm:space-y-1.5">
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#206389] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendRdtr }}</span>
           </div>
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#888c8c]" />
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#888c8c] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendRtrw }}</span>
           </div>
         </div>
       </template>
 
       <template v-else-if="layers.skl">
-        <p class="mb-2 font-medium text-[#111111]">{{ t.map.legendSklTitle }}</p>
-        <div class="space-y-1.5 text-[#333333]">
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#23845e]" />
+        <p class="mb-1 font-medium text-[#111111] sm:mb-2">{{ t.map.legendSklTitle }}</p>
+        <div class="space-y-1 text-[#333333] sm:space-y-1.5">
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#23845e] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendSklHigh }}</span>
           </div>
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#d19a1b]" />
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#d19a1b] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendSklMed }}</span>
           </div>
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#c04a42]" />
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#c04a42] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendSklLow }}</span>
           </div>
         </div>
       </template>
 
       <template v-else>
-        <p class="mb-2 font-medium text-[#111111]">{{ t.map.legendZoneTitle }}</p>
-        <div class="space-y-1.5 text-[#333333]">
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#23845e]" />
+        <p class="mb-1 font-medium text-[#111111] sm:mb-2">{{ t.map.legendZoneTitle }}</p>
+        <div class="space-y-1 text-[#333333] sm:space-y-1.5">
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#23845e] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendZ1 }}</span>
           </div>
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#d19a1b]" />
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#d19a1b] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendZ2 }}</span>
           </div>
-          <div class="flex items-center gap-2.5">
-            <span class="inline-block h-3 w-4 rounded-[2px] bg-[#c04a42]" />
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <span class="inline-block h-2.5 w-3 shrink-0 rounded-[2px] bg-[#c04a42] sm:h-3 sm:w-4" />
             <span>{{ t.map.legendZ3 }}</span>
           </div>
         </div>

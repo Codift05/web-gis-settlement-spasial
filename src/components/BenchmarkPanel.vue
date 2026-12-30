@@ -95,13 +95,13 @@ async function copyMarkdown() {
 </script>
 
 <template>
-  <article class="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
+  <article class="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
     <!-- Unified Editorial Header -->
-    <header class="border-b border-[#0f172a] pb-7">
-      <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
+    <header class="border-b border-[#0f172a] pb-6 sm:pb-7">
+      <h1 class="text-[26px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
         {{ t.benchmark.title }}
       </h1>
-      <p class="mt-3 max-w-[66ch] text-[15.5px] leading-[1.6] text-[#475569]" style="text-wrap: pretty">
+      <p class="mt-2.5 max-w-[66ch] text-[14.5px] leading-[1.6] text-[#475569] sm:mt-3 sm:text-[15.5px]" style="text-wrap: pretty">
         {{ t.benchmark.subtitlePrefix }} <strong class="font-semibold text-[#0f172a]">{{ zoneCount }} {{ t.benchmark.subtitlePolys }}</strong>
         {{ t.benchmark.subtitleMid }} <strong class="font-semibold text-[#0f172a]">Rust WASM (geo 0.28)</strong> {{ t.benchmark.subtitleAnd }}
         <strong class="font-semibold text-[#0f172a]">JavaScript (Ray-Casting)</strong> {{ t.benchmark.subtitleEnd }}
@@ -120,18 +120,18 @@ async function copyMarkdown() {
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <button
           v-if="rows.length"
           type="button"
-          class="btn-t btn-t--secondary"
+          class="btn-t btn-t--secondary w-full sm:w-auto"
           @click="copyMarkdown"
         >
           {{ copied ? t.benchmark.copied : t.benchmark.copyBtn }}
         </button>
         <button
           type="button"
-          class="btn-t btn-t--primary"
+          class="btn-t btn-t--primary w-full sm:w-auto"
           :disabled="running"
           @click="runSuite"
         >
@@ -177,7 +177,10 @@ async function copyMarkdown() {
       </div>
 
       <!-- Economist hairline results table -->
-      <div class="overflow-x-auto">
+      <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+        {{ locale === 'en' ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+      </p>
+      <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <table class="w-full min-w-[600px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
           <thead>
             <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">
@@ -190,7 +193,7 @@ async function copyMarkdown() {
           </thead>
           <tbody class="divide-y divide-[#e5e7eb]">
             <tr v-for="r in rows" :key="r.queries" class="transition-colors hover:bg-[#f4f4f2]/60">
-              <td class="py-3 pr-4 font-mono-num font-semibold text-[#0f172a]">
+              <td class="whitespace-nowrap py-3 pr-4 font-mono-num font-semibold text-[#0f172a]">
                 {{ r.queries.toLocaleString(locale === 'en' ? 'en-US' : 'id-ID') }}
               </td>
               <td class="py-3 pr-4 text-right font-mono-num font-medium text-[#0f172a]">

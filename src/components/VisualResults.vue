@@ -12,7 +12,7 @@ const emit = defineEmits<{
 }>();
 
 const { isEn, locale } = useI18n();
-const hoveredVillage = ref<VillageSummary | null>(null);
+const activeVillage = ref<VillageSummary | null>(null);
 
 const villages = computed(() => props.summary?.desa ?? []);
 const meta = computed(() => props.summary?.metadata.ringkasan_kecamatan ?? null);
@@ -221,20 +221,19 @@ function fmtNum(n: number, d = 1): string {
               {{ isEn ? '40% limit' : 'Batas 40%' }}
             </text>
 
-            <!-- Data points (interactive hover & click to zoom village!) -->
+            <!-- Data points (hover on desktop, tap to inspect & explicit Zoom button on touch/all) -->
             <g v-for="v in villages" :key="v.kode_desa">
               <circle
                 :cx="xScale(v.lereng_rata_pct ?? 0)"
                 :cy="yScale(v.pct_dikendalikan_ketat)"
                 :r="rScale(v.luas_total_ha)"
                 :fill="v.basis_rencana.includes('RDTR') ? '#0f172a' : '#a9322a'"
-                :fill-opacity="hoveredVillage?.kode_desa === v.kode_desa ? 0.95 : 0.72"
-                :stroke="hoveredVillage?.kode_desa === v.kode_desa ? '#0f172a' : '#ffffff'"
-                :stroke-width="hoveredVillage?.kode_desa === v.kode_desa ? 2 : 1"
+                :fill-opacity="activeVillage?.kode_desa === v.kode_desa ? 0.95 : 0.72"
+                :stroke="activeVillage?.kode_desa === v.kode_desa ? '#0f172a' : '#ffffff'"
+                :stroke-width="activeVillage?.kode_desa === v.kode_desa ? 2 : 1"
                 class="cursor-pointer transition-[fill-opacity,stroke-width] duration-150"
-                @mouseenter="hoveredVillage = v"
-                @mouseleave="hoveredVillage = null"
-                @click="emit('zoom-village', v)"
+                @mouseenter="activeVillage = v"
+                @click="activeVillage = v"
               />
             </g>
 
@@ -255,24 +254,31 @@ function fmtNum(n: number, d = 1): string {
             <span class="inline-flex items-center gap-1.5">
               <span class="h-2.5 w-2.5 rounded-full bg-[#a9322a]/80" /> RTRW (14)
             </span>
-            <span>{{ isEn ? 'Bubble = village area · click to zoom' : 'Ukuran titik = luas desa · klik untuk zoom' }}</span>
+            <span>{{ isEn ? 'Bubble = village area · tap dot to inspect' : 'Ukuran titik = luas desa · ketuk titik untuk detail' }}</span>
           </div>
         </div>
 
         <p class="mt-2 min-h-[38px] text-[13px] leading-[1.5] text-[#475569]">
-          <template v-if="hoveredVillage">
-            <strong class="font-semibold text-[#0f172a]">{{ hoveredVillage.nama_desa }}</strong>
-            ({{ hoveredVillage.basis_rencana.includes('RDTR') ? 'RDTR' : 'RTRW' }}) —
-            {{ isEn ? 'slope' : 'lereng' }} <span class="font-mono-num font-medium text-[#0f172a]">{{ fmtNum(hoveredVillage.lereng_rata_pct ?? 0) }}%</span>,
-            Zona 3 <span class="font-mono-num font-medium text-[#84231d]">{{ fmtNum(hoveredVillage.pct_dikendalikan_ketat) }}%</span>,
-            {{ isEn ? 'area' : 'luas' }} <span class="font-mono-num">{{ fmtNum(hoveredVillage.luas_total_ha) }} ha</span>,
-            <span class="font-mono-num">{{ hoveredVillage.jumlah_bangunan_osm ?? 0 }}</span> {{ isEn ? 'OSM buildings.' : 'bangunan OSM.' }}
+          <template v-if="activeVillage">
+            <strong class="font-semibold text-[#0f172a]">{{ activeVillage.nama_desa }}</strong>
+            ({{ activeVillage.basis_rencana.includes('RDTR') ? 'RDTR' : 'RTRW' }}) —
+            {{ isEn ? 'slope' : 'lereng' }} <span class="font-mono-num font-medium text-[#0f172a]">{{ fmtNum(activeVillage.lereng_rata_pct ?? 0) }}%</span>,
+            Zona 3 <span class="font-mono-num font-medium text-[#84231d]">{{ fmtNum(activeVillage.pct_dikendalikan_ketat) }}%</span>,
+            {{ isEn ? 'area' : 'luas' }} <span class="font-mono-num">{{ fmtNum(activeVillage.luas_total_ha) }} ha</span>,
+            <span class="font-mono-num">{{ activeVillage.jumlah_bangunan_osm ?? 0 }}</span> {{ isEn ? 'OSM buildings.' : 'bangunan OSM.' }}
+            <button
+              type="button"
+              class="ml-1 inline font-semibold text-[#0f172a] underline underline-offset-2"
+              @click="emit('zoom-village', activeVillage)"
+            >
+              {{ isEn ? 'Zoom on map →' : 'Lihat di peta →' }}
+            </button>
           </template>
           <template v-else>
             {{
               isEn
-                ? 'Takeaway: steeper villages almost always contain higher strict-control area (Z3). Hover or click any dot to inspect a village.'
-                : 'Intinya: semakin curam suatu desa, semakin luas zona merah (Z3) yang harus dibatasi. Arahkan kursor atau klik titik untuk melihat detail desa.'
+                ? 'Takeaway: steeper villages almost always contain higher strict-control area (Z3). Hover or tap any dot to inspect a village.'
+                : 'Intinya: semakin curam suatu desa, semakin luas zona merah (Z3) yang harus dibatasi. Arahkan kursor atau ketuk titik untuk melihat detail desa.'
             }}
           </template>
         </p>
@@ -296,20 +302,24 @@ function fmtNum(n: number, d = 1): string {
           <div class="space-y-4">
             <div v-for="row in asymmetry" :key="row.label">
               <p class="mb-1.5 text-[12.5px] font-medium text-[#0f172a]">{{ row.label }}</p>
-              <div class="space-y-1.5">
-                <div class="grid grid-cols-[44px_1fr_auto] items-center gap-2 text-[11.5px]">
-                  <span class="font-medium text-[#0f172a]">RDTR</span>
-                  <div class="h-2 bg-[#f1f5f9]">
+              <div class="space-y-2 sm:space-y-1.5">
+                <div class="space-y-1 sm:grid sm:grid-cols-[44px_1fr_auto] sm:items-center sm:gap-2 sm:space-y-0 text-[11.5px]">
+                  <div class="flex items-center justify-between sm:contents">
+                    <span class="font-medium text-[#0f172a]">RDTR</span>
+                    <span class="font-mono-num text-[#334155] sm:order-3 sm:min-w-[108px] sm:text-right">{{ row.aText }}</span>
+                  </div>
+                  <div class="h-2 bg-[#f1f5f9] sm:order-2">
                     <div class="bar-grow h-full bg-[#0f172a]" :style="{ width: `${row.aPct}%` }" />
                   </div>
-                  <span class="w-[108px] text-right font-mono-num text-[#334155]">{{ row.aText }}</span>
                 </div>
-                <div class="grid grid-cols-[44px_1fr_auto] items-center gap-2 text-[11.5px]">
-                  <span class="text-[#64748b]">RTRW</span>
-                  <div class="h-2 bg-[#f1f5f9]">
+                <div class="space-y-1 sm:grid sm:grid-cols-[44px_1fr_auto] sm:items-center sm:gap-2 sm:space-y-0 text-[11.5px]">
+                  <div class="flex items-center justify-between sm:contents">
+                    <span class="text-[#64748b]">RTRW</span>
+                    <span class="font-mono-num text-[#64748b] sm:order-3 sm:min-w-[108px] sm:text-right">{{ row.bText }}</span>
+                  </div>
+                  <div class="h-2 bg-[#f1f5f9] sm:order-2">
                     <div class="bar-grow h-full bg-[#94a3b8]" :style="{ width: `${row.bPct}%` }" />
                   </div>
-                  <span class="w-[108px] text-right font-mono-num text-[#64748b]">{{ row.bText }}</span>
                 </div>
               </div>
             </div>
@@ -328,19 +338,19 @@ function fmtNum(n: number, d = 1): string {
             </div>
           </div>
 
-          <div class="grid grid-cols-4 gap-3 border-b border-[#0f172a] pb-2">
+          <div class="grid grid-cols-4 gap-1.5 border-b border-[#0f172a] pb-2 sm:gap-3">
             <div v-for="b in mrbBars" :key="b.label" class="flex flex-col items-center">
-              <div class="flex h-[84px] w-full items-end justify-center gap-1.5">
-                <div class="flex w-4 flex-col items-center">
+              <div class="flex h-[84px] w-full items-end justify-center gap-1 sm:gap-1.5">
+                <div class="flex w-3.5 flex-col items-center sm:w-4">
                   <span class="mb-0.5 font-mono-num text-[9.5px] font-semibold text-[#0f172a]">{{ b.road.toFixed(0) }}%</span>
                   <div class="bar-grow w-full bg-[#0f172a]" :style="{ height: `${Math.max((b.road / 100) * 66, 2)}px`, transformOrigin: 'bottom center' }" />
                 </div>
-                <div class="flex w-4 flex-col items-center">
+                <div class="flex w-3.5 flex-col items-center sm:w-4">
                   <span class="mb-0.5 font-mono-num text-[9.5px] font-semibold text-[#1d4ed8]">{{ b.river.toFixed(0) }}%</span>
                   <div class="bar-grow w-full bg-[#3b82f6]" :style="{ height: `${Math.max((b.river / 100) * 66, 2)}px`, transformOrigin: 'bottom center' }" />
                 </div>
               </div>
-              <span class="mt-1.5 font-mono-num text-[10.5px] text-[#475569]">{{ b.label }}</span>
+              <span class="mt-1.5 whitespace-nowrap font-mono-num text-[10px] text-[#475569] sm:text-[10.5px]">{{ b.label }}</span>
             </div>
           </div>
           <p class="mt-2 text-[12.5px] text-[#64748b]">

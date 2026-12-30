@@ -118,13 +118,13 @@ const roadmapSummary = computed(() =>
 </script>
 
 <template>
-  <article class="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
+  <article class="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
     <!-- Clean Editorial Header (matching Methodology & other tabs) -->
-    <header class="border-b border-[#0f172a] pb-7">
-      <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
+    <header class="border-b border-[#0f172a] pb-6 sm:pb-7">
+      <h1 class="text-[26px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
         {{ isEn ? 'Recommendations for Future Research' : 'Saran Penelitian Lanjutan' }}
       </h1>
-      <p class="mt-3 max-w-[72ch] text-justify text-[15.5px] leading-[1.6] text-[#475569]">
+      <p class="mt-2.5 max-w-[72ch] text-left text-[14.5px] leading-[1.6] text-[#475569] sm:mt-3 sm:text-justify sm:text-[15.5px]">
         {{
           isEn
             ? 'This published study establishes a reproducible open-data and WebGIS baseline for all 26 villages in Lolak District. The five extensions below outline clear next steps for researchers, planners, and local agencies.'
@@ -153,7 +153,7 @@ const roadmapSummary = computed(() =>
               <p class="mt-1.5 text-[12px] font-medium text-[#64748b]">{{ item.priority }}</p>
             </div>
 
-            <dl class="space-y-2.5 text-justify text-[13.5px] leading-[1.55]">
+            <dl class="space-y-2.5 text-left text-[13.5px] leading-[1.55] sm:text-justify">
               <div class="grid gap-1 sm:grid-cols-[120px_1fr]">
                 <dt class="font-medium text-[#64748b]">{{ isEn ? 'Current state' : 'Kondisi saat ini' }}</dt>
                 <dd class="text-[#334155]">{{ item.current }}</dd>
@@ -180,7 +180,10 @@ const roadmapSummary = computed(() =>
         <h2 class="mb-4 text-[20px] font-semibold tracking-[-0.02em] text-[#0f172a]">
           {{ isEn ? 'Suggested sequence' : 'Tahapan pengembangan yang disarankan' }}
         </h2>
-        <div class="overflow-x-auto">
+        <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+          {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+        </p>
+        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table class="w-full min-w-[600px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
             <thead>
               <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">

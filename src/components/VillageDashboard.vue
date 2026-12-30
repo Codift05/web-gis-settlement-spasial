@@ -143,14 +143,14 @@ function fmtDec(n: number, d = 1): string {
 </script>
 
 <template>
-  <article class="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
+  <article class="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
     <!-- Unified Editorial Header -->
-    <header class="flex flex-col gap-3 border-b border-[#0f172a] pb-7 sm:flex-row sm:items-end sm:justify-between">
+    <header class="flex flex-col gap-3 border-b border-[#0f172a] pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-7">
       <div>
-        <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
+        <h1 class="text-[26px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
           {{ t.villages.title }}
         </h1>
-        <p class="mt-3 max-w-[66ch] text-[15.5px] leading-[1.6] text-[#475569]" style="text-wrap: pretty">
+        <p class="mt-2.5 max-w-[66ch] text-[14.5px] leading-[1.6] text-[#475569] sm:mt-3 sm:text-[15.5px]" style="text-wrap: pretty">
           {{ t.villages.subtitle }}
         </p>
       </div>
@@ -163,39 +163,39 @@ function fmtDec(n: number, d = 1): string {
     </header>
 
     <!-- Editorial 4-metric strip (flat hairline dividers, animated mini proportion bars) -->
-    <div class="editorial-stagger-1 mt-10 grid grid-cols-2 gap-8 border-b border-[#e5e7eb] pb-10 sm:grid-cols-4">
+    <div class="editorial-stagger-1 mt-7 grid grid-cols-2 gap-x-5 gap-y-6 border-b border-[#e5e7eb] pb-8 sm:mt-10 sm:grid-cols-4 sm:gap-8 sm:pb-10">
       <div>
-        <p class="text-[12.5px] font-medium text-[#64748b]">{{ t.villages.statAdmin }}</p>
-        <p class="mt-1.5 font-mono-num text-[28px] font-semibold leading-none tracking-[-0.025em] text-[#0f172a]">
+        <p class="text-[12px] font-medium text-[#64748b] sm:text-[12.5px]">{{ t.villages.statAdmin }}</p>
+        <p class="mt-1.5 font-mono-num text-[23px] font-semibold leading-none tracking-[-0.025em] text-[#0f172a] sm:text-[28px]">
           {{ stats.totalVillages }} {{ t.villages.statUnit }}
         </p>
-        <p class="mt-2 text-[12.5px] text-[#64748b]">
+        <p class="mt-2 text-[12px] text-[#64748b] sm:text-[12.5px]">
           {{ fmtInt(stats.totalHa) }} {{ t.villages.haLabel }} · {{ stats.rdtrCount }} RDTR / {{ stats.rtrwCount }} RTRW
         </p>
       </div>
       <div>
-        <p class="text-[12.5px] font-medium text-[#64748b]">{{ t.map.legendZ1 }}</p>
-        <p class="mt-1.5 font-mono-num text-[28px] font-semibold leading-none tracking-[-0.025em] text-[#11573b]">{{ stats.p1 }}%</p>
+        <p class="text-[12px] font-medium text-[#64748b] sm:text-[12.5px]">{{ t.map.legendZ1 }}</p>
+        <p class="mt-1.5 font-mono-num text-[23px] font-semibold leading-none tracking-[-0.025em] text-[#11573b] sm:text-[28px]">{{ stats.p1 }}%</p>
         <div class="mt-2.5 h-1.5 w-full bg-[#f1f5f9]">
           <div class="bar-grow h-full bg-[#1e6b4a]" :style="{ width: `${stats.p1}%` }" />
         </div>
-        <p class="mt-1.5 text-[12.5px] text-[#64748b]">{{ fmtInt(stats.z1Ha) }} ha · {{ t.villages.statZ1Sub }}</p>
+        <p class="mt-1.5 text-[12px] text-[#64748b] sm:text-[12.5px]">{{ fmtInt(stats.z1Ha) }} ha · {{ t.villages.statZ1Sub }}</p>
       </div>
       <div>
-        <p class="text-[12.5px] font-medium text-[#64748b]">{{ t.map.legendZ2 }}</p>
-        <p class="mt-1.5 font-mono-num text-[28px] font-semibold leading-none tracking-[-0.025em] text-[#7a5200]">{{ stats.p2 }}%</p>
+        <p class="text-[12px] font-medium text-[#64748b] sm:text-[12.5px]">{{ t.map.legendZ2 }}</p>
+        <p class="mt-1.5 font-mono-num text-[23px] font-semibold leading-none tracking-[-0.025em] text-[#7a5200] sm:text-[28px]">{{ stats.p2 }}%</p>
         <div class="mt-2.5 h-1.5 w-full bg-[#f1f5f9]">
           <div class="bar-grow h-full bg-[#b27b09]" :style="{ width: `${stats.p2}%` }" />
         </div>
-        <p class="mt-1.5 text-[12.5px] text-[#64748b]">{{ fmtInt(stats.z2Ha) }} ha · {{ t.villages.statZ2Sub }}</p>
+        <p class="mt-1.5 text-[12px] text-[#64748b] sm:text-[12.5px]">{{ fmtInt(stats.z2Ha) }} ha · {{ t.villages.statZ2Sub }}</p>
       </div>
       <div>
-        <p class="text-[12.5px] font-medium text-[#64748b]">{{ t.map.legendZ3 }}</p>
-        <p class="mt-1.5 font-mono-num text-[28px] font-semibold leading-none tracking-[-0.025em] text-[#84231d]">{{ stats.p3 }}%</p>
+        <p class="text-[12px] font-medium text-[#64748b] sm:text-[12.5px]">{{ t.map.legendZ3 }}</p>
+        <p class="mt-1.5 font-mono-num text-[23px] font-semibold leading-none tracking-[-0.025em] text-[#84231d] sm:text-[28px]">{{ stats.p3 }}%</p>
         <div class="mt-2.5 h-1.5 w-full bg-[#f1f5f9]">
           <div class="bar-grow h-full bg-[#a9322a]" :style="{ width: `${stats.p3}%` }" />
         </div>
-        <p class="mt-1.5 text-[12.5px] text-[#64748b]">{{ fmtInt(stats.z3Ha) }} ha · {{ t.villages.statZ3Sub }}</p>
+        <p class="mt-1.5 text-[12px] text-[#64748b] sm:text-[12.5px]">{{ fmtInt(stats.z3Ha) }} ha · {{ t.villages.statZ3Sub }}</p>
       </div>
     </div>
 
@@ -296,8 +296,8 @@ function fmtDec(n: number, d = 1): string {
     </div>
 
     <!-- Filter & Search toolbar (matching minimal underline tabs) -->
-    <div class="mb-4 flex flex-col gap-3 border-b border-[#e2eaf4] sm:flex-row sm:items-end sm:justify-between">
-      <div class="flex items-center gap-5">
+    <div class="mb-3 flex flex-col gap-3 border-b border-[#e2eaf4] sm:mb-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="no-scrollbar flex items-center gap-4 overflow-x-auto sm:gap-5">
         <button
           v-for="tab in [
             { id: 'all', label: `${t.villages.filterAll} (${stats.totalVillages})` },
@@ -306,7 +306,7 @@ function fmtDec(n: number, d = 1): string {
           ]"
           :key="tab.id"
           type="button"
-          class="filter-tab -mb-px"
+          class="filter-tab -mb-px shrink-0"
           :data-active="basisFilter === tab.id"
           @click="basisFilter = tab.id as 'all' | 'RDTR' | 'RTRW'"
         >
@@ -318,12 +318,16 @@ function fmtDec(n: number, d = 1): string {
         v-model="search"
         type="search"
         :placeholder="t.villages.searchPlaceholder"
-        class="mb-2 h-9 w-full rounded-[8px] border border-[#dce6f2] bg-white px-3 text-[13.5px] text-[#0f172a] transition-colors focus:border-[#0f172a] sm:w-64"
+        class="mb-2 h-10 w-full rounded-[8px] border border-[#dce6f2] bg-white px-3 text-[16px] text-[#0f172a] transition-colors focus:border-[#0f172a] sm:h-9 sm:w-64 sm:text-[13.5px]"
       />
     </div>
 
+    <p class="mb-2 text-[11.5px] text-[#64748b] lg:hidden">
+      {{ locale === 'en' ? 'Swipe table horizontally to view all columns →' : 'Geser tabel ke samping untuk melihat semua kolom →' }}
+    </p>
+
     <!-- Economist hairline 26-village table -->
-    <div class="overflow-x-auto">
+    <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <table class="w-full min-w-[1060px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
         <thead class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">
           <tr>

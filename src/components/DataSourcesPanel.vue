@@ -299,13 +299,13 @@ const auditRows = computed(() => [
 </script>
 
 <template>
-  <article class="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
+  <article class="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
     <!-- Unified Editorial Header -->
-    <header class="border-b border-[#0f172a] pb-7">
-      <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
+    <header class="border-b border-[#0f172a] pb-6 sm:pb-7">
+      <h1 class="text-[26px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
         {{ isEn ? 'Data Inventory & Integrity Cross-Check' : 'Inventaris Data & Crosscheck Integritas' }}
       </h1>
-      <p class="mt-3 max-w-[66ch] text-[15.5px] leading-[1.6] text-[#475569]" style="text-wrap: pretty">
+      <p class="mt-2.5 max-w-[66ch] text-[14.5px] leading-[1.6] text-[#475569] sm:mt-3 sm:text-[15.5px]" style="text-wrap: pretty">
         {{
           isEn
             ? 'Transparent register of every spatial dataset, live browser-side consistency verification, and downloadable GeoJSON/JSON artifacts for peer review.'
@@ -315,7 +315,7 @@ const auditRows = computed(() => [
     </header>
 
     <!-- Researcher-Friendly Visual Integrity Strip (animated horizontal bars, zero card soup) -->
-    <section class="editorial-stagger-1 mt-10 grid gap-8 border-b border-[#e5e7eb] pb-10 sm:grid-cols-2 lg:grid-cols-4">
+    <section class="editorial-stagger-1 mt-7 grid grid-cols-2 gap-x-5 gap-y-6 border-b border-[#e5e7eb] pb-8 sm:mt-10 sm:gap-8 sm:pb-10 lg:grid-cols-4">
       <div>
         <p class="text-[12px] font-medium text-[#64748b]">{{ isEn ? 'Zone polygon split' : 'Sebaran poligon zona' }}</p>
         <p class="mt-1 font-mono-num text-[24px] font-semibold leading-none tracking-[-0.02em] text-[#0f172a]">
@@ -390,7 +390,10 @@ const auditRows = computed(() => [
             {{ isEn ? 'Computed directly from the loaded GeoJSON and JSON files in your browser.' : 'Dihitung langsung dari file GeoJSON dan JSON yang sedang aktif di browser.' }}
           </p>
         </div>
-        <div class="overflow-x-auto">
+        <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+          {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+        </p>
+        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table class="w-full min-w-[680px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
             <thead>
               <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">
@@ -427,7 +430,10 @@ const auditRows = computed(() => [
             {{ isEn ? 'Open-source inputs combined with statutory planning documents.' : 'Kombinasi data terbuka dan dokumen tata ruang resmi.' }}
           </p>
         </div>
-        <div class="overflow-x-auto">
+        <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+          {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+        </p>
+        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table class="w-full min-w-[780px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
             <thead>
               <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">
@@ -466,7 +472,10 @@ const auditRows = computed(() => [
             {{ isEn ? 'Download raw GeoJSON and JSON files directly for QGIS, Python, or peer review.' : 'Unduh langsung berkas GeoJSON dan JSON untuk verifikasi ulang di QGIS atau Python.' }}
           </p>
         </div>
-        <div class="overflow-x-auto">
+        <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+          {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+        </p>
+        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table class="w-full min-w-[700px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
             <thead>
               <tr class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">

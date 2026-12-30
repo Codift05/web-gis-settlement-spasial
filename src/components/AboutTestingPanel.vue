@@ -145,15 +145,15 @@ const stackGroups = computed(() => [
 </script>
 
 <template>
-  <article class="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
+  <article class="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
     <!-- Unified Editorial Header -->
-    <header class="border-b border-[#0f172a] pb-7">
-      <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+    <header class="border-b border-[#0f172a] pb-6 sm:pb-7">
+      <div class="grid gap-6 sm:gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <div>
-          <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
+          <h1 class="text-[26px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#0f172a] sm:text-[38px]" style="text-wrap: balance">
             {{ isEn ? 'About This Research & Testing Protocol' : 'Tentang Penelitian & Hasil Pengujian' }}
           </h1>
-          <p class="mt-3 max-w-[66ch] text-[15.5px] leading-[1.6] text-[#475569]" style="text-wrap: pretty">
+          <p class="mt-2.5 max-w-[66ch] text-[14.5px] leading-[1.6] text-[#475569] sm:mt-3 sm:text-[15.5px]" style="text-wrap: pretty">
             {{
               isEn
                 ? 'An operational WebGIS output of the study “Analysis of Settlement Distribution Characteristics and WebGIS-Based Spatial Control in Lolak District, Bolaang Mongondow Regency.”'
@@ -184,7 +184,7 @@ const stackGroups = computed(() => [
                   href="https://doi.org/10.13140/RG.2.2.30684.01923"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-mono-num font-medium text-[#0f172a] underline decoration-[#94a3b8] underline-offset-2 transition-colors hover:decoration-[#0f172a]"
+                  class="break-all font-mono-num font-medium text-[#0f172a] underline decoration-[#94a3b8] underline-offset-2 transition-colors hover:decoration-[#0f172a] sm:break-normal"
                 >
                   10.13140/RG.2.2.30684.01923
                 </a>
@@ -238,20 +238,20 @@ const stackGroups = computed(() => [
     <!-- 2. Engineering & Testing Summary -->
     <div class="mb-10 space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
-        <h2 class="text-[18px] font-medium text-[#111111]">
-          {{ isEn ? '2. Complete Testing & Validation Overview' : '2. Ringkasan Metode & Hasil Pengujian' }}
+        <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-[#0f172a]">
+          {{ isEn ? 'Complete testing & validation overview' : 'Ringkasan metode & hasil pengujian' }}
         </h2>
         <button type="button" class="btn-t btn-t--secondary btn-t--compact" @click="emit('open-benchmark')">
           {{ isEn ? 'Run Live Browser Benchmark' : 'Jalankan Benchmark Langsung' }}
         </button>
       </div>
 
-      <!-- Measured Engineering Checks Strip -->
-      <div class="surface-card grid grid-cols-2 divide-y divide-[#eef3f9] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-        <div v-for="chk in engineeringChecks" :key="chk.name" class="p-4">
-          <p class="text-[12.5px] text-[#5c5c5c]">{{ chk.name }}</p>
-          <p class="mt-1 font-mono-num text-[18px] font-semibold text-[#144d34]">{{ chk.value }}</p>
-          <p class="mt-0.5 text-[12px] text-[#5c5c5c]">{{ chk.note }}</p>
+      <!-- Measured Engineering Checks Strip (flat editorial hairline) -->
+      <div class="grid grid-cols-2 gap-x-5 gap-y-5 border-y border-[#e5e7eb] py-5 sm:grid-cols-4 sm:gap-6">
+        <div v-for="chk in engineeringChecks" :key="chk.name">
+          <p class="text-[12px] text-[#64748b] sm:text-[12.5px]">{{ chk.name }}</p>
+          <p class="mt-1 font-mono-num text-[17px] font-semibold text-[#144d34] sm:text-[18px]">{{ chk.value }}</p>
+          <p class="mt-0.5 text-[11.5px] text-[#64748b] sm:text-[12px]">{{ chk.note }}</p>
         </div>
       </div>
 
@@ -305,7 +305,7 @@ const stackGroups = computed(() => [
         </figure>
 
         <!-- 2. Confusion Matrix (clean scientific framing) -->
-        <figure class="flex flex-col lg:border-l lg:border-[#e5e7eb] lg:pl-8">
+        <figure class="flex flex-col border-t border-[#e5e7eb] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <div class="flex items-baseline justify-between gap-2">
             <figcaption class="text-[14.5px] font-semibold text-[#0f172a]">
               {{ isEn ? 'Spatial accuracy matrix' : 'Matriks akurasi lapangan' }}
@@ -356,7 +356,7 @@ const stackGroups = computed(() => [
         </figure>
 
         <!-- 3. SUS Usability Gauge (clear scientific scale bands) -->
-        <figure class="flex flex-col lg:border-l lg:border-[#e5e7eb] lg:pl-8">
+        <figure class="flex flex-col border-t border-[#e5e7eb] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <div class="flex items-baseline justify-between gap-2">
             <figcaption class="text-[14.5px] font-semibold text-[#0f172a]">
               {{ isEn ? 'Usability scale (SUS)' : 'Skala ketergunaan (SUS)' }}
@@ -402,7 +402,10 @@ const stackGroups = computed(() => [
       </div>
 
       <!-- Black-Box Testing Table (Economist hairline style) -->
-      <div class="overflow-x-auto">
+      <p class="mb-2 text-[11.5px] text-[#64748b] md:hidden">
+        {{ isEn ? 'Swipe table horizontally →' : 'Geser tabel ke samping →' }}
+      </p>
+      <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <table class="w-full min-w-[640px] border-collapse border-y border-[#0f172a] text-left text-[13.5px]">
           <thead class="border-b border-[#cbd5e1] text-[12px] font-medium text-[#64748b]">
             <tr>
@@ -414,7 +417,7 @@ const stackGroups = computed(() => [
           </thead>
           <tbody class="divide-y divide-[#e5e7eb]">
             <tr v-for="r in blackBoxRows" :key="r.code" class="transition-colors hover:bg-[#f4f4f2]/60">
-              <td class="py-2.5 pr-4 font-mono-num text-[12.5px] font-semibold text-[#0f172a]">{{ r.code }}</td>
+              <td class="whitespace-nowrap py-2.5 pr-4 font-mono-num text-[12.5px] font-semibold text-[#0f172a]">{{ r.code }}</td>
               <td class="py-2.5 pr-4 text-[#0f172a]">{{ r.feature }}</td>
               <td class="py-2.5 pr-4 text-[#64748b]">{{ r.result }}</td>
               <td
