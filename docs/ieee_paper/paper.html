@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Miftahuddin S. Arsyad, Siti Rahma Daeng Palalo">
+<meta name="citation_author" content="Miftahuddin S. Arsyad">
+<meta name="citation_author" content="Siti Rahma Daeng Palalo">
+<title>WebGIS-Based Settlement Spatial Analysis and Control in Lolak District Using Open Geospatial Data and Rust WebAssembly</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.58in 0.56in 0.68in 0.56in;
+  }
+  @page :first {
+    margin-top: 0.55in;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Liberation Serif", "Nimbus Roman", "Times New Roman", serif;
+    font-size: 9.0pt;
+    line-height: 1.13;
+    color: #000000;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Full-width Title & Authors Block (IEEE Conference Style) */
+  .paper-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 7pt;
+    column-span: all;
+  }
+
+  .paper-title {
+    font-size: 20.5pt;
+    font-weight: 400;
+    line-height: 1.13;
+    margin: 0 0 11pt 0;
+    padding: 0 0.25in;
+    letter-spacing: -0.005em;
+  }
+
+  .authors-grid {
+    display: flex;
+    justify-content: center;
+    gap: 0.7in;
+    margin-bottom: 4pt;
+  }
+
+  .author-block {
+    width: 3.1in;
+    text-align: center;
+    font-size: 9.5pt;
+    line-height: 1.22;
+  }
+
+  .author-name {
+    font-size: 10.5pt;
+    margin-bottom: 1pt;
+  }
+
+  .author-name sup {
+    font-size: 7pt;
+    vertical-align: super;
+  }
+
+  .author-affil {
+    font-style: italic;
+    font-size: 9pt;
+  }
+
+  .author-email {
+    font-style: normal;
+    font-size: 8.6pt;
+    color: #222222;
+  }
+
+  /* Two-column IEEE body */
+  .ieee-body {
+    column-count: 2;
+    column-gap: 0.24in;
+    column-fill: balance;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .abstract-block {
+    margin: 0 0 6pt 0;
+    font-size: 8.6pt;
+    line-height: 1.17;
+    font-weight: 700;
+    text-align: justify;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+
+  .abstract-label,
+  .index-label {
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .index-terms {
+    margin: 0 0 9pt 0;
+    font-size: 8.6pt;
+    line-height: 1.17;
+    font-weight: 700;
+    text-align: justify;
+  }
+
+  /* IEEE Headings */
+  h1.sec-head {
+    font-size: 9.4pt;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+    text-align: center;
+    margin: 8pt 0 3pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h2.subsec-head {
+    font-size: 9.3pt;
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+    margin: 7pt 0 2.5pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 0pt 0;
+    text-indent: 0.16in;
+    orphans: 2;
+    widows: 2;
+  }
+
+  p.no-indent {
+    text-indent: 0;
+  }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-size: 27pt;
+    line-height: 0.80;
+    padding-right: 3pt;
+    padding-top: 2pt;
+    font-weight: 400;
+  }
+
+  /* First-page unnumbered footnote */
+  .page1-footnote {
+    font-size: 7.4pt;
+    line-height: 1.18;
+    border-top: 0.5pt solid #000;
+    padding-top: 3pt;
+    margin: 8pt 0 6pt 0;
+    text-indent: 0;
+    text-align: justify;
+    hyphens: none;
+    -webkit-hyphens: none;
+    break-inside: avoid;
+  }
+
+  /* Equations */
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4.5pt 0;
+    font-size: 9.0pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .eq-expr {
+    flex: 1;
+    text-align: center;
+    padding-left: 16pt;
+    line-height: 1.2;
+  }
+
+  .eq-num {
+    font-size: 9.0pt;
+    white-space: nowrap;
+    padding-left: 6pt;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 8.1pt;
+    margin: 0 1.5pt;
+    line-height: 1.05;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 0.5pt solid #000;
+    padding: 0 2pt 1pt 2pt;
+  }
+
+  .frac > span:last-child {
+    padding: 1pt 2pt 0 2pt;
+  }
+
+  /* Figures */
+  figure.ieee-fig {
+    margin: 7pt 0 7pt 0;
+    padding: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+
+  figure.ieee-fig.span-all {
+    column-span: all;
+    margin: 5pt 0 5pt 0;
+  }
+
+  figure.ieee-fig img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+
+  figure.ieee-fig img.ui-frame {
+    border: 0.6pt solid #94a3b8;
+  }
+
+  figcaption {
+    font-size: 7.7pt;
+    line-height: 1.18;
+    text-align: justify;
+    margin-top: 3pt;
+    color: #000000;
+  }
+
+  figcaption.center-cap {
+    text-align: center;
+  }
+
+  /* Tables */
+  .ieee-table-wrap {
+    margin: 7pt 0 7pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ieee-table-wrap.span-all {
+    column-span: all;
+    margin: 5pt 0 5pt 0;
+  }
+
+  .table-caption {
+    text-align: center;
+    font-size: 7.8pt;
+    line-height: 1.16;
+    margin-bottom: 3pt;
+    text-transform: uppercase;
+    font-variant: small-caps;
+    letter-spacing: 0.02em;
+  }
+
+  .table-caption .t-num {
+    display: block;
+    font-weight: 400;
+  }
+
+  table.ieee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.2pt;
+    line-height: 1.14;
+    border-top: 1.1pt solid #000000;
+    border-bottom: 1.1pt solid #000000;
+  }
+
+  table.ieee-table.compact-table {
+    font-size: 6.35pt;
+    line-height: 1.08;
+  }
+
+  table.ieee-table.compact-table th {
+    padding: 1.6pt 2.1pt;
+  }
+
+  table.ieee-table.compact-table td {
+    padding: 1.25pt 2.1pt;
+  }
+
+  table.ieee-table th {
+    font-weight: 700;
+    border-bottom: 0.6pt solid #000000;
+    padding: 2.3pt 2.5pt;
+    text-align: left;
+    vertical-align: bottom;
+    background: #ffffff;
+  }
+
+  table.ieee-table th.num,
+  table.ieee-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.ieee-table th.ctr,
+  table.ieee-table td.ctr {
+    text-align: center;
+  }
+
+  table.ieee-table td {
+    padding: 1.85pt 2.5pt;
+    vertical-align: top;
+    border-bottom: 0.25pt solid #d4d4d4;
+  }
+
+  table.ieee-table tr.group-head td {
+    background: #f3f4f6;
+    font-weight: 700;
+    font-style: italic;
+    border-top: 0.5pt solid #000000;
+    border-bottom: 0.4pt solid #666666;
+  }
+
+  table.ieee-table tr.total-row td {
+    font-weight: 700;
+    border-top: 0.6pt solid #000000;
+    border-bottom: none;
+    background: #fafafa;
+  }
+
+  table.ieee-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .table-note {
+    font-size: 6.8pt;
+    line-height: 1.16;
+    margin-top: 2.5pt;
+    text-align: justify;
+    text-indent: 0;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+
+  /* Compact bullet lists */
+  ul.ieee-list {
+    margin: 2pt 0 3pt 0;
+    padding-left: 13pt;
+  }
+
+  ul.ieee-list li {
+    margin-bottom: 1.8pt;
+    text-align: justify;
+  }
+
+  /* References */
+  ol.ieee-refs {
+    margin: 2pt 0 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 7.05pt;
+    line-height: 1.13;
+  }
+
+  ol.ieee-refs li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.9pt;
+    text-align: justify;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+
+  ol.ieee-refs li .ref-num {
+    min-width: 17pt;
+    flex-shrink: 0;
+    text-align: left;
+  }
+
+  ol.ieee-refs li .ref-body {
+    flex: 1;
+    overflow-wrap: break-word;
+  }
+
+  .nw {
+    white-space: nowrap;
+  }
+
+  code.mono {
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 7.2pt;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .cases-wrap {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    text-align: left;
+  }
+  .cases-brace {
+    font-size: 28pt;
+    line-height: 0.9;
+    font-weight: 300;
+    margin-right: 3pt;
+    margin-top: -2pt;
+  }
+  .cases-lines {
+    display: inline-block;
+    font-size: 8.3pt;
+    line-height: 1.24;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<div class="paper-header">
+  <h1 class="paper-title">WebGIS-Based Settlement Spatial Analysis and Control in Lolak District Using Open Geospatial Data and Rust WebAssembly</h1>
+  <div class="authors-grid">
+    <div class="author-block">
+      <div class="author-name">1<sup>st</sup> Miftahuddin S. Arsyad</div>
+      <div class="author-affil">Dept. of Electrical Engineering (Informatics Engineering)<br>Sam Ratulangi University<br>Manado, Indonesia</div>
+      <div class="author-email">miftahsarsyad@gmail.com<br><a href="https://orcid.org/0009-0004-9767-3005" style="color:#222222; text-decoration:none;">https://orcid.org/0009-0004-9767-3005</a></div>
+    </div>
+    <div class="author-block">
+      <div class="author-name">2<sup>nd</sup> Siti Rahma Daeng Palalo</div>
+      <div class="author-affil">Dept. of Architecture (Urban &amp; Regional Planning)<br>Sam Ratulangi University<br>Manado, Indonesia</div>
+    </div>
+  </div>
+</div>
+
+<div class="ieee-body">
+
+  <p class="abstract-block"><span class="abstract-label">Abstract</span>—Rapid settlement growth driven by strategic industrial and water infrastructure projects has increased spatial planning pressure in Lolak District, Bolaang Mongondow Regency, Indonesia, where regulatory coverage remains split between detailed zoning plans (RDTR) and broader regency plans (RTRW). This paper presents a complete serverless WebGIS system that translates reproducible open geospatial analysis into an interactive site suitability and settlement control tool for all 26 villages (47,013.8 ha). Official Kemendagri village boundaries were combined with AWS Terrarium Digital Elevation Model data (~38.2 m resolution), OpenStreetMap footprints and networks (7,506 buildings inside district borders, 822 raw road segments, 43 waterways), and ERA5 historical rainfall from 2015 to 2024 to compute Nearest Neighbor Analysis (NNA) with a 500 m edge buffer, Multi Ring Buffer orientation, indicative building density, and a Land Capability Unit (SKL) overlay of eight weighted parameters aligned with Government Regulation No. 21 of 2021. Results classify 10,380.2 ha (22.1%) as Encouraged (Zone 1), 5,710.5 ha (12.1%) as Restricted (Zone 2), and 30,922.9 ha (65.8%) as Strictly Controlled (Zone 3), closely matching prior land capability findings (~66% very low capability). While the 12 RDTR villages cover only 15.6% of land area, they concentrate 68.6% of mapped buildings; conversely, 72.6% of the 14 RTRW villages fall under strict control. A total of 372 simplified zone polygons (374.3 KB, 37.9 KB gzip) are served to a Vue 3 and Leaflet client running a compiled Rust WebAssembly module (224.3 KB, 69.0 KB gzip). Benchmarks over all 372 polygons confirm 100% hit parity with JavaScript and 0.0138 ms mean single query latency, while showing that V8 JavaScript outperforms the current unindexed Rust linear loop by 1.24 to 1.37 times in batch mode. Field accuracy verification and usability testing protocols are outlined as recommendations for future work.</p>
+
+  <p class="index-terms"><span class="index-label">Index Terms</span>—WebGIS, settlement control, Rust WebAssembly, open geospatial data, nearest neighbor analysis, land capability, spatial planning, Bolaang Mongondow.</p>
+
+  <h1 class="sec-head">I. Introduction</h1>
+  <p class="no-indent drop-cap">Lolak District serves as the administrative capital and designated urban growth center of Bolaang Mongondow Regency, North Sulawesi, Indonesia. Spanning 26 villages and housing 34,179 residents (13.28% of the regency population according to BPS 2025), the district has experienced accelerated built-up expansion following major strategic developments, including the cement factory in Solog Village and the Lolak Dam project in Pindol Village. Prior land-capability research documented an increase of 664.7 ha in settlements and activity areas between 2009 and 2021, even though approximately 66% (31,080.7 ha) of the district exhibits very low physical development capability [1]. Concurrent infrastructure assessments further noted gaps in solid waste services, health, and education facilities relative to projected settlement growth [2].</p>
+
+  <p>From a regulatory perspective, spatial control in Lolak faces a dual-instrument gap. First, Bolaang Mongondow Regency does not yet have a dedicated Regional Regulation on Housing and Settlement Area Development Plans (RP3KP) mandated by Law No. 1 of 2011 [3] within the national spatial planning framework of Law No. 26 of 2007 [4]. Second, the Detailed Spatial Plan (RDTR) for the Lolak Urban Area 2021–2041 (Regent Regulation No. 26 of 2021) covers 12 villages (4 fully and 8 partially), leaving 14 predominantly upland and rural villages governed solely by the broader Regency Spatial Plan (RTRW) 2014–2034 (Regional Regulation No. 2 of 2014) [5], [6]. Existing planning outputs typically remain locked in static PDF maps produced with proprietary desktop GIS software, hindering rapid, transparent location checks by village officials, municipal planners, and residents prior to applying for Spatial Utilization Conformity (KKPR) approval under Government Regulation (PP) No. 21 of 2021 [7].</p>
+
+  <p>To address these substantive and operational gaps, this study designs, implements, and empirically evaluates <em>Si-Lolak WebGIS</em>, a client-side spatial-control platform built entirely on open geospatial data, scripted analytics, and static hosting. The specific contributions of this paper are threefold:</p>
+  <ul class="ieee-list">
+    <li><strong>Planning integration:</strong> Synthesizing settlement pattern metrics (edge-corrected NNA, Multi-Ring Buffer, and indicative density), an eight-parameter Land Capability Unit (SKL) proxy model, and RDTR/RTRW plan attribution into three operational PP No. 21 of 2021 control zones across all 26 villages.</li>
+    <li><strong>Reproducible open-data pipeline:</strong> Providing scripted, license-free extraction and spatial processing using Kemendagri boundaries, AWS Terrarium Digital Elevation Model (DEM) tiles, OpenStreetMap (OSM) vectors, and ERA5 reanalysis rainfall, accompanied by Google Earth Engine (GEE) and Google Colab scripts for future authoritative data replacement.</li>
+    <li><strong>Serverless Rust WebAssembly dissemination:</strong> Deploying a pre-compiled Rust WebAssembly (WASM) spatial engine inside a static Vue 3 and Leaflet web application (zero recurring server cost), accompanied by a reproducible batch benchmark comparing Rust WASM against pure JavaScript ray-casting with 100% hit-parity verification.</li>
+  </ul>
+
+  <div class="page1-footnote">
+    This research was developed as an independent academic collaboration between the Informatics Engineering Program (Department of Electrical Engineering) and the Urban and Regional Planning Program (Department of Architecture), Faculty of Engineering, Sam Ratulangi University, Manado, Indonesia (2026). External agency hazard, geology, and soil datasets remain pending formal acquisition; no external funding agency is reported.
+  </div>
+
+  <h1 class="sec-head">II. Related Work</h1>
+
+  <h2 class="subsec-head">A. Settlement Studies in Lolak District</h2>
+  <p class="no-indent">Pilomonu <em>et al.</em> [1] evaluated land use against land capability in Lolak District using ArcGIS and time-series satellite imagery from 2009 to 2021. Their study identified five capability classes, reporting 31,080.7 ha (~66%) as very low development capability, 35,578.3 ha unsuitable for further cultivation, and 11,388.7 ha suitable under regulated conditions, alongside 2.8 ha of protected-area conversion. Lauma <em>et al.</em> [2] analyzed public infrastructure and facilities (PSU) against Indonesian National Standards (SNI), highlighting adequacy in basic roads, drainage, and clean water but deficiencies in waste handling and selected social facilities. Neither study coupled settlement distribution statistics (NNA and network orientation) with an interactive, village-accessible WebGIS operationalizing PP No. 21 of 2021 control instruments.</p>
+
+  <h2 class="subsec-head">B. Open Geospatial Platforms and Client-Side WebGIS</h2>
+  <p class="no-indent">Cloud-based geospatial environments such as Google Earth Engine (GEE) lowered barriers to planetary-scale terrain, climate, and remote sensing processing without local high-performance workstations [8]. Similarly, volunteered geographic information from OpenStreetMap (OSM) [9] and global atmospheric reanalyses such as ECMWF ERA5 [10] provide accessible baseline datasets where official municipal vector layers remain unavailable via public APIs. On the dissemination side, WebAssembly (WASM) enables near-native compiled languages such as Rust to execute deterministic binary modules directly in web browsers [11], promising memory-safe geometric predicates and zero-backend static deployment. However, empirical benchmarks comparing compiled geometric libraries against modern V8 JavaScript engines on modest polygon datasets are frequently omitted from applied WebGIS papers, leaving architectural trade-offs unexamined.</p>
+
+  <h1 class="sec-head">III. Data and Methodology</h1>
+
+  <h2 class="subsec-head">A. Study Area and Geodetic Reference</h2>
+  <p class="no-indent">Lolak District is located on the northern coast of Bolaang Mongondow Regency, North Sulawesi, spanning approximately 0.65°–0.92° N latitude and 123.86°–124.11° E longitude, bordering the Sulawesi Sea to the north and steep volcanic/hilly uplands to the south. Because the entire district lies <em>north</em> of the equator, metric spatial workflows in the companion GEE and Colab scripts explicitly adopt <strong>WGS 84 / UTM Zone 51N (EPSG:32651)</strong> rather than Zone 51S (EPSG:32751) to prevent hemisphere offset errors. In the local Python pipeline, metric distances, slopes, and buffers use an equirectangular projection centered at 0.80° N (error &lt;0.1% across ~30 km), while web GeoJSON delivery uses geographic coordinates (<strong>EPSG:4326</strong>).</p>
+
+  <h2 class="subsec-head">B. Open Geospatial Datasets and Provenance</h2>
+  <p class="no-indent">Table I inventories every dataset ingested into the active operational pipeline alongside authoritative agency layers reserved for future replacement. In total, 16 Terrarium DEM tiles (zoom 12, 1024 × 1024 px mosaic, ~38.2 m/px) provide elevation and slope, while Overpass API extraction returns 10,799 raw buildings within the bounding box (7,506 strictly inside the 26 Kemendagri village polygons), 822 raw road segments (76 trunk/primary/secondary/tertiary segments exported for display), and 43 waterway segments. Five ERA5 historical stations spanning coastal-to-upland gradients (2015–2024) are interpolated via Inverse Distance Weighting (IDW) to produce the annual rainfall raster.</p>
+
+  <div class="ieee-table-wrap">
+    <div class="table-caption"><span class="t-num">Table I</span>Spatial Datasets, Sources, and Pipeline Status</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Dataset</th>
+          <th>Source &amp; Spec.</th>
+          <th>Analytical Role</th>
+          <th class="ctr">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Village borders</td>
+          <td>Kemendagri 71.01.12; 26 polygons</td>
+          <td>Extents, area (ha), clipping, RDTR/RTRW split</td>
+          <td class="ctr">Real</td>
+        </tr>
+        <tr>
+          <td>Terrarium DEM</td>
+          <td>AWS Open Data; z12, 16 tiles, ~38.2 m/px</td>
+          <td>Elevation, slope (%), &gt;40% mask, TPI drainage</td>
+          <td class="ctr">Real</td>
+        </tr>
+        <tr>
+          <td>OSM vectors</td>
+          <td>Overpass (ODbL); 7,506 bld, 822 rds, 43 riv</td>
+          <td>NNA, KLT/KB, Multi-Ring Buffer, setbacks</td>
+          <td class="ctr">Partial<sup>a</sup></td>
+        </tr>
+        <tr>
+          <td>ERA5 rainfall</td>
+          <td>Open-Meteo (2015–2024); 5 stations</td>
+          <td>IDW grid (2,718–3,430 mm/yr), SKL 5%</td>
+          <td class="ctr">Real</td>
+        </tr>
+        <tr>
+          <td>Plan coverage</td>
+          <td>Perbup 26/2021 &amp; Perda 2/2014</td>
+          <td>12 RDTR vs. 14 RTRW village attribution</td>
+          <td class="ctr">Real</td>
+        </tr>
+        <tr>
+          <td>Hazard / Geology / Soil</td>
+          <td>BPBD InaRISK, ESDM, BBSDLP</td>
+          <td>Local hazard, foundation, and soil scoring</td>
+          <td class="ctr">Proxy<sup>b</sup></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-note"><sup>a</sup>Five rural/upland villages contain zero mapped OSM buildings. <sup>b</sup>No public API available; physical DEM-hydrology proxies are substituted pending official shapefiles.</p>
+  </div>
+
+  <h2 class="subsec-head">C. Settlement Pattern and Density Metrics</h2>
+  <p class="no-indent">To quantify the spatial arrangement of buildings per village while mitigating boundary bias, Nearest Neighbor Analysis (NNA) [12] is computed using a <code class="mono">cKDTree</code> over building centroids inside each village polygon, paired with a 500 m raster-dilated external search buffer for edge-effect correction. Given observed mean nearest-neighbor distance <em>J<sub>u</sub></em>, building count <em>n</em>, and village area <em>A</em> (m<sup>2</sup>), the expected random distance <em>J<sub>h</sub></em>, index <em>T</em>, standard error <em>SE</em>, and two-tailed <em>Z</em>-score (α = 0.05, |<em>Z</em>| &gt; 1.96) are defined as:</p>
+
+  <div class="eq-row">
+    <div class="eq-expr">
+      <em>T</em> = <span class="frac"><span><em>J<sub>u</sub></em></span><span><em>J<sub>h</sub></em></span></span> , &nbsp;&nbsp; <em>J<sub>h</sub></em> = <span class="frac"><span>0.5</span><span>√(<em>n</em> / <em>A</em>)</span></span>
+    </div>
+    <div class="eq-num">(1)</div>
+  </div>
+
+  <div class="eq-row">
+    <div class="eq-expr">
+      <em>Z</em> = <span class="frac"><span><em>J<sub>u</sub></em> − <em>J<sub>h</sub></em></span><span><em>SE</em></span></span> , &nbsp;&nbsp; <em>SE</em> = <span class="frac"><span>0.26136</span><span>√(<em>n</em><sup>2</sup> / <em>A</em>)</span></span>
+    </div>
+    <div class="eq-num">(2)</div>
+  </div>
+
+  <p class="no-indent">Villages with <em>n</em> &lt; 3 are labeled <em>Insufficient Sample</em>. Otherwise, |<em>Z</em>| ≤ 1.96 denotes a <em>Random</em> pattern, <em>Z</em> &lt; −1.96 with <em>T</em> &lt; 1 indicates <em>Clustered</em> settlements, and <em>Z</em> &gt; 1.96 with <em>T</em> &gt; 1 indicates <em>Dispersed</em> settlements. Settlement orientation is quantified via Euclidean distance transforms into four Multi-Ring Buffer bands (0–100 m, 100–250 m, 250–500 m, and &gt;500 m) relative to OSM roads and waterways. Indicative building coverage (KLT, %) assumes a nominal 110 m<sup>2</sup> footprint per mapped building, while building density (KB, units/ha) is evaluated against the 200 units/ha threshold in Ministry of PUPR Regulation No. 02/PRT/M/2016 [13].</p>
+
+  <h2 class="subsec-head">D. Eight-Parameter SKL Model and Control Matrix</h2>
+  <p class="no-indent">Surface elevation is decoded from RGB Terrarium PNG tiles using the standard specification <em>h</em> = (256<em>R</em> + <em>G</em> + <em>B</em>/256) − 32,768 (m). Slope percentage is computed via numerical elevation gradients, and a Gaussian-smoothed Topographic Position Index (TPI, σ = 4 px) proxies local drainage concavity. Each of the eight SKL parameters listed in Table II is scored from 1 (least suitable) to 5 (most suitable), producing a weighted composite score:</p>
+
+  <div class="eq-row">
+    <div class="eq-expr">
+      <em>S</em><sub>SKL</sub> = ∑<sub><em>i</em>=1</sub><sup>8</sup> <em>w<sub>i</sub></em> · <em>s<sub>i</sub></em> , &nbsp;&nbsp; ∑<sub><em>i</em>=1</sub><sup>8</sup> <em>w<sub>i</sub></em> = 1.00
+    </div>
+    <div class="eq-num">(3)</div>
+  </div>
+
+  <div class="ieee-table-wrap">
+    <div class="table-caption"><span class="t-num">Table II</span>SKL Parameter Weighting and Data Implementation</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>SKL Parameter</th>
+          <th class="num">Wt.</th>
+          <th>Current Source / Proxy Formula</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Slope</td>
+          <td class="num">20%</td>
+          <td>Terrarium DEM gradient; &gt;40% hard limit</td>
+        </tr>
+        <tr>
+          <td>Landslide / flood hazard</td>
+          <td class="num">20%</td>
+          <td>Proxy: slope &gt;35% or elev &lt;10 m &amp; river &lt;200 m</td>
+        </tr>
+        <tr>
+          <td>Slope stability / found.</td>
+          <td class="num">15%</td>
+          <td>Proxy: DEM slope stability tiers</td>
+        </tr>
+        <tr>
+          <td>Elevation / water (TBE)</td>
+          <td class="num">10%</td>
+          <td>Proxy: DEM elevation bands (12–150 m opt.)</td>
+        </tr>
+        <tr>
+          <td>Soil sensitivity</td>
+          <td class="num">10%</td>
+          <td>Proxy: slope tiers (≤12%, ≤24%, &gt;24%)</td>
+        </tr>
+        <tr>
+          <td>Drainage</td>
+          <td class="num">10%</td>
+          <td>Proxy: TPI concavity (&lt;−4, &lt;−1 m) &amp; slope</td>
+        </tr>
+        <tr>
+          <td>Land use / cover</td>
+          <td class="num">10%</td>
+          <td>OSM building density &amp; road distance &lt;250 m</td>
+        </tr>
+        <tr>
+          <td>Annual rainfall</td>
+          <td class="num">5%</td>
+          <td>ERA5 2015–2024 IDW (≤2,000 to &gt;3,500 mm/yr)</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total Weight</td>
+          <td class="num">100%</td>
+          <td>Composite score range: 1.00–5.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Three physical hard constraints (<em>C<sub>H</sub></em>) override the weighted score to enforce protected-area safety: (i) slope &gt;40%, (ii) conservative river setback &lt;80 m, and (iii) low-lying alluvial/coastal flood exposure (elevation &lt;6 m and river distance &lt;150 m). Pixels are classified into three operational control tiers mapped directly to PP No. 21 of 2021 categories (Table III):</p>
+
+  <div class="eq-row">
+    <div class="eq-expr">
+      <em>Tier</em> = <span class="cases-wrap"><span class="cases-brace">{</span><span class="cases-lines">3, &nbsp; if <em>C<sub>H</sub></em> or <em>S</em><sub>SKL</sub> &lt; 2.65<br>2, &nbsp; if ¬<em>C<sub>H</sub></em> and 2.65 ≤ <em>S</em><sub>SKL</sub> &lt; 3.45<br>1, &nbsp; otherwise.</span></span>
+    </div>
+    <div class="eq-num">(4)</div>
+  </div>
+
+  <p class="no-indent">To keep web delivery lightweight without topological gaps inside villages, tier rasters are downsampled (factor 4, ~150 m cells), isolated fragments smaller than 6.0 ha are merged into dominant neighboring classes via Euclidean nearest assignment, and connected components are vectorized using marching-squares contouring with Douglas–Peucker simplification (tolerance 0.00020°). This yields 372 clean polygons stored in <code class="mono">zona_pengendalian_lolak.geojson</code>.</p>
+
+  <div class="ieee-table-wrap">
+    <div class="table-caption"><span class="t-num">Table III</span>Decision Matrix Mapped to PP No. 21 of 2021</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Control Tier</th>
+          <th>PP 21/2021 Class</th>
+          <th>Primary Policy Instruments</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Z1:</strong> Permitted / Encouraged</td>
+          <td>Encouraged Zone</td>
+          <td>KKPR approval per zoning; PSU incentives (water, drainage, local roads); RDTR/RTRW intensity.</td>
+        </tr>
+        <tr>
+          <td><strong>Z2:</strong> Restricted</td>
+          <td>Moderate Control Zone</td>
+          <td>Conditional KKPR (geotechnical &amp; drainage study); KDB/KLB limits; density &lt;200 units/ha.</td>
+        </tr>
+        <tr>
+          <td><strong>Z3:</strong> Strictly Controlled</td>
+          <td>Strict Control Zone</td>
+          <td>Reject/restrict new housing KKPR; disincentives; administrative sanctions; structural/nonstructural mitigation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Double-column Figure 1: Architecture -->
+  <figure class="ieee-fig span-all">
+    <img src="figures/fig1_architecture.png" alt="Four-layer system architecture" style="width: 100%; max-width: 6.50in;">
+    <figcaption class="center-cap">Fig. 1. End-to-end four-layer architecture of Si-Lolak WebGIS linking open geospatial datasets, reproducible spatial analytics, pre-compiled Rust WebAssembly client execution, and zero-backend Vercel static hosting.</figcaption>
+  </figure>
+
+  <h1 class="sec-head">IV. System Architecture and Implementation</h1>
+  <p class="no-indent">As illustrated in Fig. 1, the platform adopts a static-first, four-layer architecture that eliminates database servers and recurring infrastructure costs:</p>
+
+  <h2 class="subsec-head">A. Data Extraction and Analytics Pipeline</h2>
+  <p class="no-indent">The repository ships both the local Python pipeline (<code class="mono">scripts/run_spatial_analysis_local.py</code>) that produced the current open-source dataset and companion cloud scripts (<code class="mono">ggee-colab/01_gee_extract_lolak.js</code> and <code class="mono">02_colab_nna_skl_overlay.ipynb</code>) configured for Copernicus DEM GLO-30, Sentinel-2 SR, CHIRPS, and Google Open Buildings v3 once local agency shapefiles are uploaded. All output polygons satisfy a strict nine-field schema (<code class="mono">id_zona</code>, <code class="mono">nama_desa</code>, <code class="mono">basis_rencana</code>, <code class="mono">kelas_skl</code>, <code class="mono">kendala_mutlak</code>, <code class="mono">status_keselarasan</code>, <code class="mono">tingkat_kendali</code>, <code class="mono">kategori_pp21</code>, <code class="mono">arahan_instrumen</code>) so future datasets can replace <code class="mono">public/data/</code> files with zero frontend changes.</p>
+
+  <h2 class="subsec-head">B. Pre-Compiled Rust WebAssembly Spatial Engine</h2>
+  <p class="no-indent">The client-side engine (<code class="mono">rust-spatial/src/lib.rs</code>, 394 lines) is written in Rust (edition 2021) using <code class="mono">geo 0.28</code>, <code class="mono">serde</code>, <code class="mono">serde_json</code>, <code class="mono">serde-wasm-bindgen 0.6</code>, and <code class="mono">wasm-bindgen 0.2</code>, compiled with <code class="mono">opt-level = "s"</code> and link-time optimization (LTO) via <code class="mono">wasm-pack build --target web</code>. It exposes five functions to TypeScript: <code class="mono">load_geojson</code>, <code class="mono">check_location</code>, <code class="mono">calc_nearest_distance</code>, <code class="mono">batch_check_locations</code>, and <code class="mono">loaded_zone_count</code>. Each polygon stores a precomputed axis-aligned bounding box (AABB) for fast rejection prior to invoking <code class="mono">Polygon::contains</code>. Distances to the indicative northern coastline, main Lolak River corridor, and nearest zone boundary are calculated using local segment projection coupled with Haversine distance (meters). If WASM fails to load, the frontend seamlessly falls back to an equivalent pure JavaScript ray-casting engine (<code class="mono">useJsSpatial.ts</code>).</p>
+
+  <h2 class="subsec-head">C. WebGIS Interface and Static Deployment</h2>
+  <p class="no-indent">The frontend is built with Vue 3.5, TypeScript 5.8, Vite 6.3, Tailwind CSS 4.1, and Leaflet 1.9.4 across seven unified editorial views: interactive map and location checker, 26-village dashboard with interactive slope-vs-zone scatter exploration, live data integrity audit, plain-language methodology, browser-based WASM vs. JavaScript benchmark, future research roadmap, and testing overview. Bilingual Indonesian/English switching, five basemaps, layer opacity controls, manual coordinate/GPS entry, and a print-ready A4 PDF report embedding a vector SVG locator map (FR-08) address functional requirements FR-01 through FR-08. Pre-compiled artifacts in <code class="mono">src/wasm/</code> are committed directly to Git so Vercel deploys solely via <code class="mono">npm run build</code> (~1.7 s) with an <code class="mono">application/wasm</code> MIME header in <code class="mono">vercel.json</code>. Automated checks verify 2/2 Rust unit tests passing (<code class="mono">cargo test</code>), zero TypeScript/build errors (<code class="mono">vue-tsc --noEmit</code>), and zero missing fields across all 372 zone features.</p>
+
+  <h1 class="sec-head">V. Results and Discussion</h1>
+
+  <h2 class="subsec-head">A. District-Wide Control Zones and Cross-Check</h2>
+  <p class="no-indent">Across the 47,013.8 ha official extent of Lolak District, the eight-parameter SKL and hard-constraint overlay generates 372 polygons (109 in Z1, 169 in Z2, and 94 in Z3). District-wide, <strong>10,380.2 ha (22.1%)</strong> fall into Zone 1 (Encouraged), <strong>5,710.5 ha (12.1%)</strong> into Zone 2 (Restricted), and <strong>30,922.9 ha (65.8%)</strong> into Zone 3 (Strictly Controlled), as mapped in Fig. 2. Notably, the summed Z1–Z3 area (47,013.6 ha) differs from the vector total by only 0.2 ha due to single-decimal village rounding.</p>
+
+  <!-- Single-column Figure 2: Actual GeoJSON Map -->
+  <figure class="ieee-fig">
+    <img src="figures/fig2_lolak_map.png" alt="Spatial control zone map of Lolak District" style="width: 100%; max-width: 3.10in;">
+    <figcaption>Fig. 2. Spatial distribution of the three PP No. 21 of 2021 settlement control zones across all 26 villages of Lolak District, rendered directly from <code class="mono">zona_pengendalian_lolak.geojson</code> (372 polygons), official Kemendagri boundaries, and OSM road/waterway layers. Dashed contours mark the 12 RDTR villages.</figcaption>
+  </figure>
+
+  <p>Cross-checking these macro totals against Pilomonu <em>et al.</em> [1] reveals striking structural consistency: our open-source DEM/OSM/ERA5 pipeline classifies 30,922.9 ha (65.8%) as Strictly Controlled, within 157.8 ha (0.2 percentage points) of the 31,080.7 ha (~66%) reported as very low development capability in [1]. Across all 26 villages, mean slope exhibits a very strong positive correlation with strict-control area share (Pearson <em>r</em> = 0.98), confirming topography as the dominant physical control driver alongside riparian setbacks.</p>
+
+  <h2 class="subsec-head">B. RDTR vs. RTRW Asymmetry Across 26 Villages</h2>
+  <p class="no-indent">Disaggregating results by statutory plan basis (Table IV and Fig. 3a) exposes a pronounced spatial asymmetry between coastal growth centers and upland catchments. The <strong>12 RDTR villages</strong> (Perbup No. 26/2021) occupy only <strong>7,322.6 ha (15.6%)</strong> of district land yet contain <strong>5,150 of the 7,506 mapped OSM buildings (68.6%)</strong>. Within RDTR coverage, 61.9% (4,529.9 ha) qualifies as Z1, led by Motabang (97.1% Z1, 1,056 buildings, 4.01 units/ha), Mongkoinit Barat (92.4% Z1), Lalow (89.9% Z1), and Lolak Tombolango (80.0% Z1, 2.46 units/ha). By contrast, the <strong>14 RTRW-only villages</strong> (Perda No. 2/2014) represent <strong>39,691.2 ha (84.4%)</strong> of total area and are heavily dominated by steep terrain: <strong>28,807.6 ha (72.6%)</strong> fall under Z3 strict control, notably Pindol (87.3% Z3, 63.2% of area &gt;40% slope), Baturapa II (85.6% Z3), Totabuan (85.4% Z3, 65.5% &gt;40% slope), Baturapa (81.9% Z3), and Sauk (81.0% Z3). Nevertheless, lowland RTRW villages such as Solog (65.6% Z1, 422 buildings), Tuyat (52.3% Z1, 372 buildings), and Tandu (48.6% Z1, 306 buildings) accommodate active settlements outside detailed RDTR zoning, underscoring the urgency of extending RP3KP/RDTR guidance to eastern coastal corridors.</p>
+
+  <!-- Double-column Table IV: Full 26 Villages -->
+  <div class="ieee-table-wrap span-all">
+    <div class="table-caption"><span class="t-num">Table IV</span>Complete Spatial, Topographic, Settlement Pattern, and Control-Zone Summary Across All 26 Villages of Lolak District</div>
+    <table class="ieee-table compact-table">
+      <thead>
+        <tr>
+          <th>Village</th>
+          <th class="ctr">Plan</th>
+          <th class="num">Area (ha)</th>
+          <th class="num">OSM Bld</th>
+          <th class="num">Elev (m)</th>
+          <th class="num">Slope (%)</th>
+          <th class="num">&gt;40% (%)</th>
+          <th class="num">Rain (mm/yr)</th>
+          <th class="num">NNA (<em>T</em>)</th>
+          <th class="num"><em>Z</em>-score</th>
+          <th class="ctr">Pattern</th>
+          <th class="num">KLT (%)</th>
+          <th class="num">KB (/ha)</th>
+          <th class="num">Z1 (%)</th>
+          <th class="num">Z2 (%)</th>
+          <th class="num">Z3 (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group-head"><td colspan="16">A. RDTR Lolak Urban Area (Perbup Bolaang Mongondow No. 26/2021; 12 villages: 7,322.6 ha; 5,150 buildings; Z1 4,529.9 / Z2 677.4 / Z3 2,115.3 ha)</td></tr>
+        <tr><td>Dulangon</td><td class="ctr">RDTR</td><td class="num">388.7</td><td class="num">199</td><td class="num">30.4</td><td class="num">10.4</td><td class="num">4.4</td><td class="num">2,965.8</td><td class="num">0.263</td><td class="num">−19.89</td><td class="ctr">Clustered</td><td class="num">0.56</td><td class="num">0.51</td><td class="num">66.7</td><td class="num">8.6</td><td class="num">24.7</td></tr>
+        <tr><td>Labuan Uki</td><td class="ctr">RDTR</td><td class="num">756.7</td><td class="num">18</td><td class="num">23.6</td><td class="num">15.4</td><td class="num">14.6</td><td class="num">2,925.0</td><td class="num">0.905</td><td class="num">−0.77</td><td class="ctr">Random</td><td class="num">0.03</td><td class="num">0.02</td><td class="num">64.3</td><td class="num">10.0</td><td class="num">25.7</td></tr>
+        <tr><td>Lalow</td><td class="ctr">RDTR</td><td class="num">948.2</td><td class="num">691</td><td class="num">11.2</td><td class="num">6.9</td><td class="num">2.9</td><td class="num">2,975.9</td><td class="num">0.378</td><td class="num">−31.27</td><td class="ctr">Clustered</td><td class="num">0.80</td><td class="num">0.73</td><td class="num">89.9</td><td class="num">4.1</td><td class="num">6.0</td></tr>
+        <tr><td>Lolak</td><td class="ctr">RDTR</td><td class="num">1,287.1</td><td class="num">1,203</td><td class="num">53.9</td><td class="num">14.2</td><td class="num">12.6</td><td class="num">2,972.5</td><td class="num">0.294</td><td class="num">−46.83</td><td class="ctr">Clustered</td><td class="num">1.03</td><td class="num">0.93</td><td class="num">63.5</td><td class="num">6.6</td><td class="num">29.9</td></tr>
+        <tr><td>Lolak II</td><td class="ctr">RDTR</td><td class="num">1,590.6</td><td class="num">199</td><td class="num">101.4</td><td class="num">26.1</td><td class="num">25.3</td><td class="num">3,036.6</td><td class="num">0.113</td><td class="num">−23.94</td><td class="ctr">Clustered</td><td class="num">0.14</td><td class="num">0.13</td><td class="num">30.6</td><td class="num">14.0</td><td class="num">55.4</td></tr>
+        <tr><td>Lolak Tombolango</td><td class="ctr">RDTR</td><td class="num">242.9</td><td class="num">597</td><td class="num">9.0</td><td class="num">5.2</td><td class="num">0.0</td><td class="num">2,969.7</td><td class="num">0.402</td><td class="num">−27.93</td><td class="ctr">Clustered</td><td class="num">2.70</td><td class="num">2.46</td><td class="num">80.0</td><td class="num">3.8</td><td class="num">16.2</td></tr>
+        <tr><td>Mongkoinit</td><td class="ctr">RDTR</td><td class="num">346.2</td><td class="num">764</td><td class="num">28.9</td><td class="num">14.2</td><td class="num">6.9</td><td class="num">2,961.7</td><td class="num">0.347</td><td class="num">−34.51</td><td class="ctr">Clustered</td><td class="num">2.43</td><td class="num">2.21</td><td class="num">64.0</td><td class="num">16.8</td><td class="num">19.2</td></tr>
+        <tr><td>Mongkoinit Barat</td><td class="ctr">RDTR</td><td class="num">531.3</td><td class="num">288</td><td class="num">8.1</td><td class="num">4.8</td><td class="num">0.0</td><td class="num">2,947.5</td><td class="num">0.304</td><td class="num">−22.59</td><td class="ctr">Clustered</td><td class="num">0.60</td><td class="num">0.54</td><td class="num">92.4</td><td class="num">4.0</td><td class="num">3.6</td></tr>
+        <tr><td>Motabang</td><td class="ctr">RDTR</td><td class="num">263.3</td><td class="num">1,056</td><td class="num">7.5</td><td class="num">5.8</td><td class="num">0.2</td><td class="num">2,960.4</td><td class="num">0.476</td><td class="num">−32.57</td><td class="ctr">Clustered</td><td class="num">4.41</td><td class="num">4.01</td><td class="num">97.1</td><td class="num">1.6</td><td class="num">1.3</td></tr>
+        <tr><td>Padang Lalow</td><td class="ctr">RDTR</td><td class="num">281.2</td><td class="num">121</td><td class="num">45.9</td><td class="num">20.1</td><td class="num">17.9</td><td class="num">2,968.0</td><td class="num">0.280</td><td class="num">−15.15</td><td class="ctr">Clustered</td><td class="num">0.47</td><td class="num">0.43</td><td class="num">49.6</td><td class="num">14.3</td><td class="num">36.1</td></tr>
+        <tr><td>Pinogaluman</td><td class="ctr">RDTR</td><td class="num">408.6</td><td class="num">14</td><td class="num">33.5</td><td class="num">16.4</td><td class="num">11.4</td><td class="num">2,957.5</td><td class="num">0.074</td><td class="num">−6.63</td><td class="ctr">Clustered</td><td class="num">0.04</td><td class="num">0.03</td><td class="num">55.9</td><td class="num">14.3</td><td class="num">29.8</td></tr>
+        <tr><td>Pinogaluman Timur</td><td class="ctr">RDTR</td><td class="num">277.8</td><td class="num">0</td><td class="num">82.8</td><td class="num">27.2</td><td class="num">30.7</td><td class="num">2,986.3</td><td class="num">—</td><td class="num">—</td><td class="ctr">Insuff.<sup>a</sup></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">35.0</td><td class="num">10.9</td><td class="num">54.1</td></tr>
+        <tr class="group-head"><td colspan="16">B. RTRW Bolaang Mongondow (Perda No. 2/2014; 14 villages: 39,691.2 ha; 2,356 buildings; Z1 5,850.3 / Z2 5,033.1 / Z3 28,807.6 ha)</td></tr>
+        <tr><td>Baturapa</td><td class="ctr">RTRW</td><td class="num">3,194.4</td><td class="num">0</td><td class="num">743.3</td><td class="num">45.9</td><td class="num">60.6</td><td class="num">3,126.5</td><td class="num">—</td><td class="num">—</td><td class="ctr">Insuff.<sup>a</sup></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">8.5</td><td class="num">9.6</td><td class="num">81.9</td></tr>
+        <tr><td>Baturapa II</td><td class="ctr">RTRW</td><td class="num">3,935.7</td><td class="num">0</td><td class="num">727.0</td><td class="num">46.7</td><td class="num">63.8</td><td class="num">3,015.3</td><td class="num">—</td><td class="num">—</td><td class="ctr">Insuff.<sup>a</sup></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">6.4</td><td class="num">8.0</td><td class="num">85.6</td></tr>
+        <tr><td>Bumbung</td><td class="ctr">RTRW</td><td class="num">357.1</td><td class="num">200</td><td class="num">77.1</td><td class="num">25.5</td><td class="num">29.1</td><td class="num">2,913.3</td><td class="num">0.180</td><td class="num">−22.18</td><td class="ctr">Clustered</td><td class="num">0.62</td><td class="num">0.56</td><td class="num">32.5</td><td class="num">8.6</td><td class="num">58.9</td></tr>
+        <tr><td>Buntalo</td><td class="ctr">RTRW</td><td class="num">598.4</td><td class="num">279</td><td class="num">47.4</td><td class="num">21.8</td><td class="num">26.5</td><td class="num">2,940.5</td><td class="num">0.244</td><td class="num">−24.16</td><td class="ctr">Clustered</td><td class="num">0.51</td><td class="num">0.47</td><td class="num">34.2</td><td class="num">11.7</td><td class="num">54.1</td></tr>
+        <tr><td>Buntalo Selatan</td><td class="ctr">RTRW</td><td class="num">752.0</td><td class="num">234</td><td class="num">108.5</td><td class="num">27.4</td><td class="num">32.7</td><td class="num">2,918.9</td><td class="num">0.187</td><td class="num">−23.80</td><td class="ctr">Clustered</td><td class="num">0.34</td><td class="num">0.31</td><td class="num">35.6</td><td class="num">8.7</td><td class="num">55.7</td></tr>
+        <tr><td>Buntalo Timur</td><td class="ctr">RTRW</td><td class="num">10,008.4</td><td class="num">0</td><td class="num">760.1</td><td class="num">36.4</td><td class="num">38.2</td><td class="num">2,797.7</td><td class="num">—</td><td class="num">—</td><td class="ctr">Insuff.<sup>a</sup></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">11.2</td><td class="num">21.4</td><td class="num">67.4</td></tr>
+        <tr><td>Diat</td><td class="ctr">RTRW</td><td class="num">1,312.5</td><td class="num">279</td><td class="num">73.3</td><td class="num">25.4</td><td class="num">26.5</td><td class="num">3,060.5</td><td class="num">0.101</td><td class="num">−28.74</td><td class="ctr">Clustered</td><td class="num">0.23</td><td class="num">0.21</td><td class="num">34.0</td><td class="num">14.7</td><td class="num">51.3</td></tr>
+        <tr><td>Pindol</td><td class="ctr">RTRW</td><td class="num">5,763.0</td><td class="num">150</td><td class="num">579.6</td><td class="num">46.5</td><td class="num">63.2</td><td class="num">3,313.3</td><td class="num">0.061</td><td class="num">−21.99</td><td class="ctr">Clustered</td><td class="num">0.03</td><td class="num">0.03</td><td class="num">3.9</td><td class="num">8.8</td><td class="num">87.3</td></tr>
+        <tr><td>Pindolili</td><td class="ctr">RTRW</td><td class="num">1,809.8</td><td class="num">105</td><td class="num">285.8</td><td class="num">41.6</td><td class="num">54.9</td><td class="num">3,058.0</td><td class="num">0.092</td><td class="num">−17.79</td><td class="ctr">Clustered</td><td class="num">0.06</td><td class="num">0.06</td><td class="num">12.1</td><td class="num">10.4</td><td class="num">77.5</td></tr>
+        <tr><td>Sauk</td><td class="ctr">RTRW</td><td class="num">4,396.9</td><td class="num">0</td><td class="num">770.7</td><td class="num">42.4</td><td class="num">53.3</td><td class="num">2,926.3</td><td class="num">—</td><td class="num">—</td><td class="ctr">Insuff.<sup>a</sup></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">6.3</td><td class="num">12.7</td><td class="num">81.0</td></tr>
+        <tr><td>Solog</td><td class="ctr">RTRW</td><td class="num">1,298.5</td><td class="num">422</td><td class="num">20.3</td><td class="num">11.3</td><td class="num">8.8</td><td class="num">2,987.7</td><td class="num">0.157</td><td class="num">−33.12</td><td class="ctr">Clustered</td><td class="num">0.36</td><td class="num">0.32</td><td class="num">65.6</td><td class="num">10.4</td><td class="num">24.0</td></tr>
+        <tr><td>Tandu</td><td class="ctr">RTRW</td><td class="num">1,016.0</td><td class="num">306</td><td class="num">104.8</td><td class="num">21.5</td><td class="num">21.7</td><td class="num">2,997.3</td><td class="num">0.129</td><td class="num">−29.14</td><td class="ctr">Clustered</td><td class="num">0.33</td><td class="num">0.30</td><td class="num">48.6</td><td class="num">11.4</td><td class="num">40.0</td></tr>
+        <tr><td>Totabuan</td><td class="ctr">RTRW</td><td class="num">3,719.0</td><td class="num">9</td><td class="num">389.4</td><td class="num">46.3</td><td class="num">65.5</td><td class="num">3,252.0</td><td class="num">0.022</td><td class="num">−5.61</td><td class="ctr">Clustered</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">8.2</td><td class="num">6.4</td><td class="num">85.4</td></tr>
+        <tr><td>Tuyat</td><td class="ctr">RTRW</td><td class="num">1,529.5</td><td class="num">372</td><td class="num">71.8</td><td class="num">20.2</td><td class="num">21.3</td><td class="num">2,988.7</td><td class="num">0.149</td><td class="num">−31.41</td><td class="ctr">Clustered</td><td class="num">0.27</td><td class="num">0.24</td><td class="num">52.3</td><td class="num">11.0</td><td class="num">36.7</td></tr>
+        <tr class="total-row">
+          <td>Lolak Total</td>
+          <td class="ctr">26</td>
+          <td class="num">47,013.8</td>
+          <td class="num">7,506</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="ctr">20C/1R/5I</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">22.1</td>
+          <td class="num">12.1</td>
+          <td class="num">65.8</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-note"><sup>a</sup><em>Insuff.</em> = Insufficient OSM sample (<em>n</em> &lt; 3 mapped buildings). Pattern summary: 20 Clustered (C), 1 Random (R), 5 Insufficient (I). KLT assumes 110 m<sup>2</sup> nominal footprint per building. Sum of rounded Z1+Z2+Z3 areas is 47,013.6 ha (0.2 ha rounding difference vs. 47,013.8 ha vector total).</p>
+  </div>
+
+  <!-- Double-column Figure 3: 26 Village Chart & MRB -->
+  <figure class="ieee-fig span-all">
+    <img src="figures/fig3_village_chart.png" alt="Village control zone shares and Multi-Ring Buffer" style="width: 100%; max-width: 5.95in;">
+    <figcaption class="center-cap">Fig. 3. (a) Proportion of Encouraged (Z1), Restricted (Z2), and Strict Control (Z3) land across all 26 villages grouped by RDTR (12) and RTRW (14) coverage. (b) Multi-Ring Buffer building orientation across 7,506 OSM buildings relative to road and waterway networks.</figcaption>
+  </figure>
+
+  <h2 class="subsec-head">C. Settlement Pattern and Network Orientation</h2>
+  <p class="no-indent">Among the 21 villages with sufficient OSM samples, <strong>20 villages (95.2%)</strong> display statistically significant <strong>clustered</strong> patterns (<em>T</em> = 0.022–0.476, <em>Z</em> = −46.83 to −5.61, <em>p</em> &lt; 0.001), confirming strong nucleation near coastal transport corridors and village centers. Only Labuan Uki appears statistically random (<em>T</em> = 0.905, <em>Z</em> = −0.77), which reflects sparse mapping (<em>n</em> = 18 buildings) rather than dispersed urban morphology.</p>
+
+  <p>The Multi-Ring Buffer results in Fig. 3b reveal extreme corridor dependency: <strong>98.56%</strong> of mapped buildings lie within 100 m of an OSM road (1.07% at 100–250 m, 0.21% at 250–500 m, and 0.16% beyond 500 m). Conversely, <strong>71.46%</strong> lie more than 500 m from mapped OSM waterways (17.32% at 250–500 m, 8.31% at 100–250 m, and <strong>2.90%</strong>, approximately 218 buildings, within 0–100 m of mapped streams). Those nearshore structures within the 80–100 m riparian band represent priority targets for field verification and flood-mitigation enforcement under PP No. 21 of 2021. District-wide KB values remain far below the 200 units/ha urban-slum density threshold (maximum 4.01 units/ha in Motabang at whole-village scale), though localized sub-village pockets likely exhibit higher net density that requires parcel-level surveys. Meanwhile, ERA5 rainfall rises sharply from 2,718.0 mm/yr in southern Buntalo Timur and 2,919.8–2,981.2 mm/yr along the coast (Labuan Uki, Lolak, Solog) to 3,429.9 mm/yr at Pindol, compounding landslide and runoff hazard on slopes above 40%.</p>
+
+  <h2 class="subsec-head">D. WebGIS Payload and Rust WASM vs. JS Benchmark</h2>
+  <p class="no-indent">All production assets meet strict bandwidth targets for mobile access over 4G networks: <code class="mono">zona_pengendalian_lolak.geojson</code> totals <strong>374.3 KB raw (37.9 KB gzip)</strong>, well under the 5 MB target; <code class="mono">rust_spatial_bg.wasm</code> totals <strong>224.3 KB raw (69.0 KB gzip)</strong>; and the remaining supporting vectors (<code class="mono">batas_26_desa_lolak.geojson</code>, <code class="mono">ringkasan_26_desa.json</code>, <code class="mono">osm_roads_lolak.geojson</code>, <code class="mono">osm_waterways_lolak.geojson</code>) total 249.5 KB uncompressed.</p>
+
+  <p>To rigorously evaluate computational performance without unverified claims, both engines were benchmarked in Node.js v22.22.2 over all 372 polygons using deterministic seeded random queries across 15 repeated runs (after warmup). WASM initialization took 50.86 ms, GeoJSON parsing and AABB indexing took 9.17 ms, and single-point <code class="mono">check_location</code> averaged <strong>0.0138 ms</strong> (1,000 calls at Lolak center: 123.6 m to zone border, 4,892.7 m to coast, and 2,250.4 m to Lolak River), which is three orders of magnitude faster than the 10 ms interactivity budget. Batch results are reported in Table V and Fig. 4.</p>
+
+  <div class="ieee-table-wrap">
+    <div class="table-caption"><span class="t-num">Table V</span>Rust WASM vs. Pure JS Batch Benchmark (372 Polygons, 15 Runs)</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th class="num">Queries (<em>n</em>)</th>
+          <th class="num">WASM Med (ms)</th>
+          <th class="num">JS Med (ms)</th>
+          <th class="num">WASM / JS Ratio</th>
+          <th class="ctr">Hit Parity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">100</td>
+          <td class="num">0.143</td>
+          <td class="num">0.115</td>
+          <td class="num">1.24× (JS faster)</td>
+          <td class="ctr">62 / 62</td>
+        </tr>
+        <tr>
+          <td class="num">1,000</td>
+          <td class="num">1.734</td>
+          <td class="num">1.330</td>
+          <td class="num">1.30× (JS faster)</td>
+          <td class="ctr">605 / 605</td>
+        </tr>
+        <tr>
+          <td class="num">5,000</td>
+          <td class="num">8.150</td>
+          <td class="num">6.111</td>
+          <td class="num">1.33× (JS faster)</td>
+          <td class="ctr">3,079 / 3,079</td>
+        </tr>
+        <tr>
+          <td class="num">10,000</td>
+          <td class="num">16.697</td>
+          <td class="num">12.196</td>
+          <td class="num">1.37× (JS faster)</td>
+          <td class="ctr">6,057 / 6,057</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-note">Mean latencies: <em>n</em>=100 (0.174 vs 0.148 ms); <em>n</em>=1,000 (1.747 vs 1.328 ms); <em>n</em>=5,000 (8.124 vs 6.419 ms); <em>n</em>=10,000 (17.046 vs 12.322 ms). Runtime: Node.js v22.22.2; deterministic PRNG seed 20260000+<em>n</em>.</p>
+  </div>
+
+  <!-- Single-column Figure 4: Benchmark -->
+  <figure class="ieee-fig">
+    <img src="figures/fig4_benchmark.png" alt="Rust WASM vs Pure JS batch execution time" style="width: 100%; max-width: 2.95in;">
+    <figcaption>Fig. 4. Median batch point-in-polygon execution time over 372 polygons (15 runs each, Node.js v22.22.2). Both engines produce identical hit counts at every batch size.</figcaption>
+  </figure>
+
+  <p>An instructive engineering finding emerges from Table V: while both engines maintain <strong>100% hit parity</strong> and sub-2-microsecond per-point batch cost, V8 JIT-compiled JavaScript executes 1.24–1.37× faster than Rust WASM in this unindexed linear loop. Two factors explain this result: (i) Rust’s <code class="mono">geo::Contains</code> enforces exact topological boundary/hole predicates rather than the simplified ray-casting check in <code class="mono">useJsSpatial.ts</code>, and (ii) each batch call pays JS–WASM boundary marshaling overhead (<code class="mono">Float64Array</code> copy plus <code class="mono">serde-wasm-bindgen</code> serialization). For 372 polygons, both engines deliver effectively instantaneous interactive UX; Rust WASM’s advantage becomes decisive only when paired with a spatial R-tree index (<code class="mono">rstar</code>) over thousands of parcel-scale polygons or complex polygon-overlay operations. Fig. 5 illustrates the operational client interface across topographic and satellite basemaps for Lolak Village.</p>
+
+  <!-- Double-column Figure 5: Multi-Basemap Real WebGIS UI Composite -->
+  <figure class="ieee-fig span-all">
+    <img src="figures/fig5_webgis_ui.png" alt="Si-Lolak WebGIS interface on Topographic and Satellite basemaps" style="width: 100%; max-width: 7.05in;">
+    <figcaption class="center-cap">Fig. 5. Operational Spatial Control WebGIS interface across two basemaps: (a) Topographic relief with elevation contours and (b) Satellite imagery (Esri/Maxar), both showing the three PP No. 21 of 2021 control zones (372 polygons), bilingual English mode, and instant Rust WASM suitability readout for Lolak Village (0.852930° N, 124.028490° E).</figcaption>
+  </figure>
+
+  <h1 class="sec-head">VI. Limitations and Validation Protocol</h1>
+  <p class="no-indent">To uphold scientific transparency, four concrete limitations must be noted prior to policy reliance or formal journal submission:</p>
+  <ul class="ieee-list">
+    <li><strong>Proxy environmental layers:</strong> Authoritative hazard polygons (BPBD/InaRISK), geological stability maps (ESDM), and soil types (BBSDLP) lack open APIs and are currently represented by DEM slope, elevation, TPI, and hydrology proxies.</li>
+    <li><strong>Incomplete rural OSM footprints:</strong> Five villages (Baturapa, Baturapa II, Buntalo Timur, Pinogaluman Timur, and Sauk) have zero mapped OSM buildings, and Labuan Uki (18) and Totabuan (9) appear under-mapped. Integrating Google Open Buildings v3 or local field surveys is required for complete NNA/KLT coverage.</li>
+    <li><strong>Indicative density and disclaimer:</strong> KLT uses a uniform 110 m<sup>2</sup> building footprint assumption, and spatial control outputs operate at district/village indicative scale rather than parcel-level cadastral boundaries; official KKPR permits remain under Bolaang Mongondow Regency authority.</li>
+    <li><strong>Pending empirical field and user validation:</strong> In accordance with remote sensing and usability standards, no accuracy or survey scores are fabricated in this release. Subsequent work must execute (i) stratified random ground checking (≥50 points per control class) evaluated via Confusion Matrix (target Overall Accuracy ≥85%, Cohen’s Kappa ≥0.80) [14], (ii) full multi-device black-box verification of FR-01 through FR-08 (including manual PDF print output checks), and (iii) a System Usability Scale (SUS) survey with 15–30 village officials, planners, and residents (target score ≥68) [15].</li>
+  </ul>
+
+  <h1 class="sec-head">VII. Conclusion</h1>
+  <p class="no-indent">This study demonstrated a complete, zero-backend WebGIS pipeline for analyzing and controlling settlement distribution across all 26 villages of Lolak District (47,013.8 ha). By integrating real open-source topography (Terrarium DEM), OSM buildings and networks (7,506 buildings), ERA5 rainfall (2015–2024), and statutory RDTR/RTRW attributions, the workflow delineates 10,380.2 ha (22.1%) as Encouraged (Z1), 5,710.5 ha (12.1%) as Restricted (Z2), and 30,922.9 ha (65.8%) as Strictly Controlled (Z3), aligning closely with prior land-capability findings (~66% very low capability). Spatial results highlight stark concentration inside the 12 RDTR villages (68.6% of mapped buildings on 15.6% of land area), dominant clustered morphology (20 of 21 sampled villages), and heavy road dependency (98.56% of buildings within 100 m of roads). The deployed static Vue 3, Leaflet, and pre-compiled Rust WebAssembly application achieves compact compressed payloads (106.9 KB combined gzip for WASM and zone GeoJSON), 0.0138 ms single-point lookup latency, and 100% hit parity with JavaScript. Future work will incorporate authoritative BPBD/ESDM/BBSDLP shapefiles and Google Open Buildings v3, add R-tree spatial indexing inside Rust WASM, and complete field Confusion Matrix and SUS usability validation.</p>
+
+  <h1 class="sec-head">Acknowledgment</h1>
+  <p class="no-indent">The authors acknowledge open geospatial data communities and public providers whose datasets made this reproducible workflow possible, including the Indonesian Ministry of Home Affairs (via <code class="mono">cahyadsn/wilayah_boundaries</code>), AWS Open Data / Mapzen Terrarium DEM, OpenStreetMap contributors (ODbL), and ECMWF / Open-Meteo ERA5.</p>
+
+  <h1 class="sec-head">References</h1>
+  <ol class="ieee-refs">
+    <li><span class="ref-num">[1]</span><span class="ref-body">S. P. Pilomonu, S. Tilaar, and F. O. P. Siregar, “Study of land use based on land capabilities of Lolak District as the capital of Bolaang Mongondow Regency,” <em>Spasial</em>, vol. 8, no. 3, <span class="nw">pp. 544–554</span>, 2021, doi: <span class="nw">10.35793/sp.v8i3.37266</span>.</span></li>
+    <li><span class="ref-num">[2]</span><span class="ref-body">S. N. Lauma, R. L. E. Sela, and E. Takumansang, “Analisis prasarana dan sarana di Kecamatan Lolak Kabupaten Bolaang Mongondow,” <em>Spasial</em>, vol. 8, no. 2, <span class="nw">pp. 181–189</span>, 2021, doi: <span class="nw">10.35793/sp.v8i2.33565</span>.</span></li>
+    <li><span class="ref-num">[3]</span><span class="ref-body">Government of the Republic of Indonesia, <em>Law No. 1 of 2011 on Housing and Settlement Areas (UU No. 1 Tahun 2011)</em>, Jakarta, 2011.</span></li>
+    <li><span class="ref-num">[4]</span><span class="ref-body">Government of the Republic of Indonesia, <em>Law No. 26 of 2007 on Spatial Planning (UU No. 26 Tahun 2007)</em>, Jakarta, 2007.</span></li>
+    <li><span class="ref-num">[5]</span><span class="ref-body">Government of Bolaang Mongondow Regency, <em>Regent Regulation No. 26 of 2021 on Detailed Spatial Plan (RDTR) of Lolak Urban Area 2021–2041</em>, Lolak, 2021.</span></li>
+    <li><span class="ref-num">[6]</span><span class="ref-body">Government of Bolaang Mongondow Regency, <em>Regional Regulation No. 2 of 2014 on Regional Spatial Plan (RTRW) 2014–2034</em>, Lolak, 2014.</span></li>
+    <li><span class="ref-num">[7]</span><span class="ref-body">Government of the Republic of Indonesia, <em>Government Regulation No. 21 of 2021 on Spatial Planning Implementation (PP No. 21 Tahun 2021)</em>, Jakarta, 2021.</span></li>
+    <li><span class="ref-num">[8]</span><span class="ref-body">N. Gorelick, M. Hancher, M. Dixon, S. Ilyushchenko, D. Thau, and R. Moore, “Google Earth Engine: Planetary-scale geospatial analysis for everyone,” <em>Remote Sens. Environ.</em>, vol. 202, <span class="nw">pp. 18–27</span>, Dec. 2017.</span></li>
+    <li><span class="ref-num">[9]</span><span class="ref-body">M. Haklay and P. Weber, “OpenStreetMap: User-generated street maps,” <em>IEEE Pervasive Comput.</em>, vol. 7, no. 4, <span class="nw">pp. 12–18</span>, <span class="nw">Oct.–Dec.</span> 2008.</span></li>
+    <li><span class="ref-num">[10]</span><span class="ref-body">H. Hersbach <em>et al.</em>, “The ERA5 global reanalysis,” <em>Q. J. R. Meteorol. Soc.</em>, vol. 146, no. 730, <span class="nw">pp. 1999–2049</span>, Jul. 2020.</span></li>
+    <li><span class="ref-num">[11]</span><span class="ref-body">A. Haas <em>et al.</em>, “Bringing the web up to speed with WebAssembly,” in <em>Proc. 38th ACM SIGPLAN Conf. Program. Lang. Des. Implement. (PLDI)</em>, Barcelona, Spain, Jun. 2017, <span class="nw">pp. 185–200</span>.</span></li>
+    <li><span class="ref-num">[12]</span><span class="ref-body">P. J. Clark and F. C. Evans, “Distance to nearest neighbor as a measure of spatial relationships in populations,” <em>Ecology</em>, vol. 35, no. 4, <span class="nw">pp. 445–453</span>, Oct. 1954.</span></li>
+    <li><span class="ref-num">[13]</span><span class="ref-body">Ministry of Public Works and Housing of the Republic of Indonesia, <em>Ministerial Regulation No. 02/PRT/M/2016 on Quality Improvement of Slum Housing and Settlements</em>, Jakarta, 2016.</span></li>
+    <li><span class="ref-num">[14]</span><span class="ref-body">R. G. Congalton, “A review of assessing the accuracy of classifications of remotely sensed data,” <em>Remote Sens. Environ.</em>, vol. 37, no. 1, <span class="nw">pp. 35–46</span>, Jul. 1991.</span></li>
+    <li><span class="ref-num">[15]</span><span class="ref-body">J. Brooke, “SUS: A ‘quick and dirty’ usability scale,” in <em>Usability Evaluation in Industry</em>, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and I. L. McClelland, Eds. London, U.K.: Taylor &amp; Francis, 1996, <span class="nw">pp. 189–194</span>.</span></li>
+  </ol>
+
+</div>
+</body>
+</html>
